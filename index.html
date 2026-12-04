@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
 <style>
 /* Layout: sticky glass header over a full-screen animated sky (snow by day, stars by night); hero with a flow-channel figure, project grid, about, contact. */
 :root {
@@ -20,7 +20,7 @@
   --bar: rgba(214, 229, 241, 0.8);
   --f-display: 'Glacial Indifference', 'Outfit', 'Trebuchet MS', system-ui, sans-serif;
   --f-body: 'Glacial Indifference', 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-mono: 'YouTube Marquee', Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -52,6 +52,23 @@
   color-scheme: dark;
 }
 
+/* Season-matched colours (Day) and a lighter palette for Night. Night keeps its own accent. */
+:root{--accent:#2a5f9e;--accent-ink:#fff;--panel:rgba(244,249,255,0.62);--surface:#f1f6fb;--chip:rgba(27,60,100,0.09);--panel-border:rgba(27,60,100,0.17);--fg:#10233a;--muted:#3a526d;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#2a4a6e;--pn-ink:#fff;--pc1:#17607f;--pc2:#3a5fa0;--pc3:#1f7a7a;--pc4:#5a52a0;--pc5:#2f6f5a;--pc6:#7a3a68;}
+:root[data-theme="dark"]{--pc1:#4fd1b8;--pc2:#f6c66b;--pc3:#7aa2ff;--pc4:#d58cff;--pc5:#8ee07a;--pc6:#ff8a7a;--tile-a:26%;--tile-base:transparent;--pn-ink:#0e1230;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pc1:#4fd1b8;--pc2:#f6c66b;--pc3:#7aa2ff;--pc4:#d58cff;--pc5:#8ee07a;--pc6:#ff8a7a;--tile-a:26%;--tile-base:transparent;--pn-ink:#0e1230;}}
+:root[data-theme="light"][data-season="winter"]{--bg:#e9dcd9;--accent:#9a3d4c;--accent-ink:#fff;--panel:rgba(255,249,246,0.64);--surface:#faf4f0;--chip:rgba(85,50,60,0.09);--panel-border:rgba(85,50,60,0.18);--fg:#2c2030;--muted:#5a4858;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#5a4050;--pn-ink:#fff;--pc1:#9a3d4c;--pc2:#4a5a98;--pc3:#2f7a70;--pc4:#8a5a2a;--pc5:#4a7a50;--pc6:#7a3a68;}
+:root[data-theme="light"][data-season="spring"]{--bg:#f3dfe8;--accent:#c0407a;--accent-ink:#fff;--panel:rgba(255,247,251,0.62);--surface:#fcf3f8;--chip:rgba(120,50,100,0.09);--panel-border:rgba(120,50,100,0.17);--fg:#2a1d3a;--muted:#5a4668;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#62386a;--pn-ink:#fff;--pc1:#c2477a;--pc2:#7a62c0;--pc3:#2f8f86;--pc4:#c9763a;--pc5:#5a9a45;--pc6:#4a7ec0;}
+:root[data-theme="light"][data-season="summer"]{--bg:#a6d5f8;--accent:#cf4524;--accent-ink:#fff;--panel:rgba(241,248,255,0.64);--surface:#f2f8fe;--chip:rgba(14,37,71,0.09);--panel-border:rgba(14,37,71,0.2);--fg:#0e2547;--muted:#25406a;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#1a56a8;--pn-ink:#fff;--pc1:#d9502a;--pc2:#b8800e;--pc3:#2f9a58;--pc4:#cf4a82;--pc5:#7a56c4;--pc6:#1d65c9;}
+:root[data-theme="light"][data-season="autumn"]{--bg:#f2c391;--accent:#8f2f14;--accent-ink:#fff;--panel:rgba(255,248,236,0.64);--surface:#fdf5ea;--chip:rgba(90,45,15,0.09);--panel-border:rgba(90,45,15,0.2);--fg:#34190d;--muted:#6a4128;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#7a4020;--pn-ink:#fff;--pc1:#8f2f14;--pc2:#8a5a00;--pc3:#4a6a1a;--pc4:#7a2a58;--pc5:#1f6a66;--pc6:#5a3418;}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme])[data-season="winter"]{--bg:#e9dcd9;--accent:#9a3d4c;--accent-ink:#fff;--panel:rgba(255,249,246,0.64);--surface:#faf4f0;--chip:rgba(85,50,60,0.09);--panel-border:rgba(85,50,60,0.18);--fg:#2c2030;--muted:#5a4858;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#5a4050;--pn-ink:#fff;--pc1:#9a3d4c;--pc2:#4a5a98;--pc3:#2f7a70;--pc4:#8a5a2a;--pc5:#4a7a50;--pc6:#7a3a68;}
+  :root:not([data-theme])[data-season="spring"]{--bg:#f3dfe8;--accent:#c0407a;--accent-ink:#fff;--panel:rgba(255,247,251,0.62);--surface:#fcf3f8;--chip:rgba(120,50,100,0.09);--panel-border:rgba(120,50,100,0.17);--fg:#2a1d3a;--muted:#5a4668;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#62386a;--pn-ink:#fff;--pc1:#c2477a;--pc2:#7a62c0;--pc3:#2f8f86;--pc4:#c9763a;--pc5:#5a9a45;--pc6:#4a7ec0;}
+  :root:not([data-theme])[data-season="summer"]{--bg:#a6d5f8;--accent:#cf4524;--accent-ink:#fff;--panel:rgba(241,248,255,0.64);--surface:#f2f8fe;--chip:rgba(14,37,71,0.09);--panel-border:rgba(14,37,71,0.2);--fg:#0e2547;--muted:#25406a;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#1a56a8;--pn-ink:#fff;--pc1:#d9502a;--pc2:#b8800e;--pc3:#2f9a58;--pc4:#cf4a82;--pc5:#7a56c4;--pc6:#1d65c9;}
+  :root:not([data-theme])[data-season="autumn"]{--bg:#f2c391;--accent:#8f2f14;--accent-ink:#fff;--panel:rgba(255,248,236,0.64);--surface:#fdf5ea;--chip:rgba(90,45,15,0.09);--panel-border:rgba(90,45,15,0.2);--fg:#34190d;--muted:#6a4128;--tile-a:16%;--tile-base:rgba(255,255,255,0.82);--card-bg:#7a4020;--pn-ink:#fff;--pc1:#8f2f14;--pc2:#8a5a00;--pc3:#4a6a1a;--pc4:#7a2a58;--pc5:#1f6a66;--pc6:#5a3418;}
+}
+.pr-flow { --line: color-mix(in srgb, var(--fg) 30%, transparent); }
+.pr-ico { background: color-mix(in srgb, var(--c) var(--tile-a, 18%), var(--tile-base, transparent)); }
+.pr-n, .q-n { color: var(--pn-ink, #fff); }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -102,7 +119,7 @@ header.top {
   border-bottom: 1px solid var(--panel-border);
 }
 header.top { transition: background .8s ease, border-color .8s ease; -webkit-backdrop-filter: blur(26px) saturate(115%); backdrop-filter: blur(26px) saturate(115%); }
-:root[data-season="winter"] header.top { background: rgba(176, 206, 234, 0.26); border-bottom-color: rgba(255, 255, 255, 0.35); }
+:root[data-season="winter"] header.top { background: rgba(226, 204, 206, 0.3); border-bottom-color: rgba(255, 255, 255, 0.35); }
 :root[data-season="spring"] header.top { background: rgba(247, 198, 218, 0.26); border-bottom-color: rgba(255, 255, 255, 0.35); }
 :root[data-season="summer"] header.top { background: rgba(120, 190, 250, 0.22); border-bottom-color: rgba(255, 255, 255, 0.35); }
 :root[data-season="autumn"] header.top { background: rgba(255, 238, 214, 0.34); border-bottom-color: rgba(255, 255, 255, 0.4); }
@@ -163,6 +180,18 @@ nav a:hover { color: var(--fg); border-bottom-color: var(--accent); }
 .scene button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .scene button:not([aria-pressed="true"]):hover { color: var(--fg); }
 
+/* Header: one row on every screen wider than a phone; the menu compacts instead of wrapping */
+@media (min-width: 561px) {
+  .bar { flex-wrap: nowrap; gap: 0.4rem clamp(0.6rem, 2vw, 1.25rem); }
+  .brand { white-space: nowrap; font-size: clamp(0.8rem, 1.6vw, 0.95rem); }
+  nav { min-width: 0; flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav ul { flex-wrap: nowrap; gap: 0.25rem clamp(0.55rem, 1.5vw, 1.4rem); }
+  nav a, .navbtn { white-space: nowrap; font-size: clamp(0.62rem, 1.15vw, 0.76rem); letter-spacing: clamp(0.04em, 0.1vw, 0.12em); }
+  .scene { flex: none; }
+  .scene button { padding: 0.5rem clamp(0.5rem, 1.1vw, 0.8rem); font-size: clamp(0.62rem, 1.1vw, 0.74rem); }
+}
+@media (min-width: 561px) and (max-width: 1000px) { .scene button svg { display: none; } }
 /* Sections */
 section { padding-block: 3.5rem; }
 .eyebrow {
@@ -307,10 +336,12 @@ p { margin: 0; }
 .t10 { --a:#ff8fb1; --b:#4a2a8f; --c:#1d1038; --shape: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); --anim: rock; }
 .t11 { --a:#ffd166; --b:#ef476f; --c:#2a1030; --shape: polygon(50% 4%, 96% 92%, 4% 92%); --anim: drift; }
 .t12 { --a:#fff3a8; --b:#2a6fb0; --c:#0a1c3a; --shape: polygon(50% 2%, 62% 36%, 98% 36%, 69% 57%, 80% 96%, 50% 72%, 20% 96%, 31% 57%, 2% 36%, 38% 36%); --anim: orbit; }
-.t13 { --a:#e0b36a; --b:#7a4a2a; --c:#2a1a0f; --shape: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); --anim: spinrev; }
+.t13 { --a:#e0b36a; --b:#5a3418; --c:#2a1a0f; --shape: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); --anim: spinrev; }
 .t14 { --a:#f4a261; --b:#b5523b; --c:#2d1a14; --shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); --anim: rock; }
 .t15 { --a:#c0b8ff; --b:#5a3fa0; --c:#150f30; --shape: circle(48% at 50% 50%); --anim: orbit; }
 .more { display: flex; justify-content: center; margin-top: 1.75rem; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; margin-bottom: 1.8rem; }
+.sec-head h2 { margin-bottom: 0; }
 
 /* All projects page */
 .back {
@@ -455,7 +486,8 @@ p { margin: 0; }
 .znav { position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:46px; height:56px; font-size:1.6rem; }
 .zprev { left:max(10px, env(safe-area-inset-left)); } .znext { right:max(10px, env(safe-area-inset-right)); }
 .zcount { font:500 .8rem var(--f-mono, monospace); opacity:.8; padding:0 8px; }
-html.modal-open { overflow: hidden; }
+html.modal-open { overflow: hidden; padding-right: var(--sbw, 0px); }   /* keeps the page from shifting when the scrollbar disappears */
+html.modal-open .pause-btn { right: calc(max(14px, env(safe-area-inset-right)) + var(--sbw, 0px)); }
 .modal {
   padding: 0;
   border: 1px solid var(--panel-border);
@@ -576,7 +608,13 @@ html.modal-open { overflow: hidden; }
 .cv-msg { font-family: var(--f-mono); font-size: 0.74rem; color: var(--muted); }
 
 /* About */
-.about { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1.25fr); gap: 2.5rem; align-items: start; }
+.about .skills { margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+.about { align-items: stretch; }
+.about .avatar { align-self: start; }
+.about .about-copy { align-content: space-between; padding: 1.5rem; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.about .about-copy .cta { margin-top: 0.4rem !important; }
+@media (max-width: 920px) { .about { grid-template-columns: minmax(0, 1fr); } .about .avatar { order: 1; justify-self: center; } .about .about-copy { order: 2; } .about .skills { order: 3; } .about .avatar { align-self: auto; } }
 .avatar {
   width: 220px;
   max-width: 100%;
@@ -589,13 +627,38 @@ html.modal-open { overflow: hidden; }
   background: radial-gradient(circle at 30% 25%, #ffb347, transparent 55%), linear-gradient(140deg, #3a2a8f, #1a4f8f);
   border: 1px solid var(--panel-border);
 }
-.about-copy { display: grid; gap: 1rem; max-width: 54rem; }
+.about-copy { display: grid; gap: 1rem; max-width: none; }
 .about-copy p { color: var(--muted); font-size: 1.05rem; }
 .about-copy p:first-child { color: var(--fg); }
 .skills { margin-top: 2.5rem; padding: 1.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .skills h3 { font-family: var(--f-mono); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
 
 
+/* About: portrait on top, text left, skills right (divider between) */
+.about2 { display: grid; justify-items: center; width: 100%; gap: 2rem; }
+.about2 .avatar { width: 200px; }
+.about2-cols { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
+.about2-copy { display: grid; align-content: start; gap: 1rem; padding-right: 2rem; }
+.about2-copy h2 { margin-bottom: 0.4rem; }
+.about2-copy p { color: var(--muted); font-size: 1.02rem; }
+.about2-copy p:first-of-type { color: var(--fg); }
+.about2-copy .cta { margin-top: 0.8rem; }
+.about2-skills { border-left: 1px solid var(--panel-border); padding-left: 2rem; }
+.about2-skills h3 { font: 700 clamp(1.5rem, 3.2vw, 2.1rem)/1.15 var(--f-display); margin: 0.3rem 0 1.4rem; }
+.sk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 10.5rem)); justify-content: end; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 1.1rem 0.1rem; }
+.sk-grid li { display: grid; justify-items: center; gap: 0.45rem; text-align: center; }
+.sk-ico { --c: var(--accent); width: 2.8rem; height: 2.8rem; display: grid; place-items: center; border-radius: 12px; color: var(--c); font: 700 0.95rem/1 var(--f-mono); background: color-mix(in srgb, var(--c) var(--tile-a, 18%), var(--tile-base, transparent)); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.sk-ico svg { width: 1.6rem; height: 1.6rem; }
+.sk-ico svg.flag { width: 1.85rem; height: auto; box-shadow: 0 0 0 1px rgba(0,0,0,0.12); border-radius: 3px; }
+.sk-name { font-size: 1.02rem; color: var(--muted); line-height: 1.3; }
+.sk-lang { margin-top: 1.6rem; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.sk-lang b { display: block; font: 500 0.7rem/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+@media (max-width: 800px) {
+  .about2-cols { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .about2-copy { padding-right: 0; }
+  .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; grid-template-rows: none; grid-auto-flow: row; }
+  .about2-skills { border-left: 0; padding-left: 0; border-top: 1px solid var(--panel-border); padding-top: 1.8rem; }
+}
 /* Contact */
 .c-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .c-intro { color: var(--muted); max-width: 44rem; margin: -0.6rem 0 1.6rem; }
@@ -623,6 +686,164 @@ html.modal-open { overflow: hidden; }
 @media (max-width: 700px) { .c-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .c-card { transition: none; } }
 
+
+.intro { padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: 1rem; }
+.intro h1 { font-size: clamp(2.4rem, 6.4vw, 4.6rem); letter-spacing: -0.02em; line-height: 1.05; }
+.intro .lede { margin-bottom: 0; max-width: none; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.intro-tools { margin-top: 1.4rem; font: 500 0.82rem/1.6 var(--f-mono); letter-spacing: 0.04em; color: var(--muted); }
+.intro-tools span { margin-right: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem; }
+/* Process: how a content update is designed */
+#process { padding-top: 3rem; padding-bottom: 1rem; }
+.pr-lede { color: var(--muted); max-width: 52rem; margin: -0.6rem 0 1.6rem; font-size: 1.05rem; }
+.pr-stats { display: flex; flex-wrap: wrap; gap: 1rem 2.6rem; margin: 0 0 2.4rem; padding: 0; list-style: none; }
+.pr-stats b { display: block; font: 700 clamp(1.4rem, 3vw, 1.9rem)/1.1 var(--f-display); color: var(--fg); }
+.pr-stats span { font-size: 0.85rem; color: var(--muted); }
+.pr-h { font-size: clamp(1.15rem, 2.4vw, 1.45rem); margin-bottom: 0.5rem; }
+.pr-sub { color: var(--muted); max-width: 62rem; margin-bottom: 1.8rem; }
+.pr-flow { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2.2rem 0; padding: 1.6rem 0 1.4rem; margin: 0 0.4rem 0 -0.4rem; list-style: none; }
+.pr-step { --c: var(--accent); position: relative; display: grid; justify-items: center; text-align: center; gap: 0.35rem; padding: 0 0.5rem; align-content: start; }
+.pr-ico { position: relative; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border-radius: 14px; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.pr-ico svg { width: 1.5rem; height: 1.5rem; }
+.pr-n { position: absolute; top: -0.45rem; right: -0.55rem; min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem; display: grid; place-items: center; border-radius: 999px; background: var(--c); font: 700 0.68rem/1 var(--f-mono); }
+.pr-step h4 { margin: 0.55rem 0 0; font: 700 1rem/1.3 var(--f-display); }
+.pr-step p { font-size: 1rem; color: var(--muted); line-height: 1.45; }
+/* connecting lines: through the icon row */
+.pr-step::before { content: ""; position: absolute; top: 1.7rem; height: 2px; background: var(--line); left: calc(50% + 2.3rem); right: calc(-50% + 2.3rem); }
+.pr-step:nth-child(9)::before { display: none; }
+.pr-step:nth-child(5)::before { display: none; }
+.pr-step:nth-child(n+6)::before { left: calc(-50% + 2.3rem); right: calc(50% + 2.3rem); }
+.pr-step:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; } .pr-step:nth-child(2) { grid-column: 3 / span 2; grid-row: 1; } .pr-step:nth-child(3) { grid-column: 5 / span 2; grid-row: 1; } .pr-step:nth-child(4) { grid-column: 7 / span 2; grid-row: 1; } .pr-step:nth-child(5) { grid-column: 9 / span 2; grid-row: 1; }
+.pr-step:nth-child(6) { grid-column: 8 / span 2; grid-row: 2; } .pr-step:nth-child(7) { grid-column: 6 / span 2; grid-row: 2; } .pr-step:nth-child(8) { grid-column: 4 / span 2; grid-row: 2; } .pr-step:nth-child(9) { grid-column: 2 / span 2; grid-row: 2; }
+/* the bend between step 5 and step 6 */
+.pr-bend { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pr-bend path { fill: none; stroke: var(--line); stroke-width: 2; }
+.pr-loop { margin-top: 1.4rem; display: flex; align-items: center; gap: 0.6rem; font: 500 0.76rem/1.4 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.pr-loop svg { width: 1.1rem; height: 1.1rem; flex: none; }
+@media (max-width: 900px) {
+  .pr-flow { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 0.6rem 0 0.4rem 0; margin: 0; }
+  .pr-step, .pr-step:nth-child(n) { grid-column: 1; grid-row: auto; grid-template-columns: 3.4rem minmax(0, 1fr); justify-items: start; text-align: left; column-gap: 1rem; align-items: start; padding: 0; }
+  .pr-ico { grid-row: 1 / span 2; }
+  .pr-step h4 { margin: 0.1rem 0 0; }
+  .pr-bend { display: none; }
+  .pr-step::before, .pr-step:nth-child(n)::before { display: block; left: 1.7rem; right: auto; width: 2px; height: calc(100% + 1.2rem - 3.4rem); top: 3.4rem; }
+  .pr-step:nth-child(9)::before { display: none; }
+}
+
+
+/* Process step pop-ups */
+.pr-step { cursor: pointer; border-radius: 14px; }
+.pr-step > * { transition: transform .2s; }
+.pr-step:hover > * { transform: translateY(-3px); }
+.pr-step:hover .pr-ico, .pr-step:focus-visible .pr-ico { background: color-mix(in srgb, var(--c) 32%, transparent); }
+.pr-step:hover h4 { color: var(--c); }
+.modal.proc { width: min(980px, calc(100% - 2rem)); }
+.proc .m-body { gap: 1.2rem; }
+.proc .m-head { flex-direction: column; align-items: center; gap: 0.2rem; }
+.p-text { color: var(--muted); font-size: 1.02rem; line-height: 1.7; margin: 0; }
+.p-list { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.5rem; color: var(--muted); line-height: 1.6; }
+.p-list li::marker { color: var(--accent); }
+.q-flow { display: grid; gap: 1rem; position: relative; }
+.q-block { --c: var(--accent); position: relative; background: var(--panel); border: 1px solid var(--panel-border); border-left: 4px solid var(--c); border-radius: 12px; padding: 1rem 1.2rem 1.1rem; display: grid; gap: 0.55rem; margin-left: 2.6rem; }
+.q-n { position: absolute; left: -3.35rem; top: 0.9rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--c); font: 700 0.85rem/1 var(--f-mono); }
+.q-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; }
+.q-top h4 { margin: 0; font: 700 1.1rem/1.25 var(--f-display); }
+.q-count { font: 700 0.78rem/1 var(--f-body); color: var(--c); }
+.q-princ { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.q-rows { display: grid; gap: 0.4rem; margin: 0.2rem 0 0; }
+.q-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.2rem 1rem; font-size: 0.92rem; line-height: 1.5; }
+.q-row dt { color: var(--c); font-weight: 700; }
+.q-row dd { margin: 0; }
+.q-ex { background: var(--chip); border-radius: 8px; padding: 0.55rem 0.8rem; font-size: 0.86rem; color: var(--muted); }
+.q-ex b { color: var(--fg); }
+.q-block.is-loop { border-left-style: dashed; }
+.q-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.2rem 0 0; padding: 0; list-style: none; }
+.q-chips li { font: 700 0.74rem/1 var(--f-body); padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px dashed var(--c); color: var(--c); }
+.q-chips li.on { background: var(--c); color: #fff; border-style: solid; }
+.q-line { position: absolute; left: 1rem; top: 1.5rem; bottom: 1.5rem; width: 2px; background: var(--panel-border); }
+.q-pr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.q-pr > div { background: var(--chip); border-radius: 12px; padding: 0.9rem 1.1rem; }
+.q-pr h4 { margin: 0 0 0.3rem; font: 700 0.95rem/1.3 var(--f-display); }
+.q-pr p { font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 700px) {
+  .q-block { margin-left: 0; margin-top: 1.1rem; }
+  .q-n { left: 0.9rem; top: -1rem; }
+  .q-line { display: none; }
+  .q-row { grid-template-columns: minmax(0, 1fr); }
+  .q-pr { grid-template-columns: minmax(0, 1fr); }
+}
+
+.proj, .tile, .clip { background: var(--card-bg, #090c26); }
+
+/* Pop-up navigation row (previous / next with a counter) */
+.m-nav { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-top: 0.7rem; }
+.m-nav .m-sub, .m-nav .m-count { margin: 0; min-width: 11rem; text-align: center; color: var(--muted); font: 500 0.82rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.m-arrow { width: 2.4rem; height: 2.4rem; display: grid; place-items: center; padding: 0 0 0.12rem; border-radius: 50%; border: 1px solid var(--panel-border); background: var(--chip); color: var(--fg); font: 500 1.5rem/1 var(--f-body); cursor: pointer; transition: border-color .2s, background .2s; }
+.m-arrow:hover, .m-arrow:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+
+/* Pop-up diagrams: flows, boxes, tables, chips */
+.proc { --ok: #2f7a4a; --no: #b0382a; }
+:root[data-theme="dark"] .proc { --ok: #7fe0a0; --no: #ff8a7a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .proc { --ok: #7fe0a0; --no: #ff8a7a; } }
+.f-h { margin: 0.4rem 0 -0.4rem; font: 700 0.78rem/1.2 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c, var(--accent)); }
+.f-flow { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.5rem; }
+.f-flow > .f-box { flex: 1 1 0; min-width: 0; }
+.f-arrow { flex: none; align-self: center; color: var(--c); font: 700 1.4rem/1 var(--f-body); }
+.f-box { background: var(--chip); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); border-top: 3px solid var(--c); border-radius: 12px; padding: 0.8rem 1rem 0.9rem; display: grid; gap: 0.3rem; align-content: start; }
+.f-box h5 { margin: 0; font: 700 0.98rem/1.3 var(--f-display); color: var(--fg); }
+.f-box p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.f-box.is-key { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.f-box.is-ok { border-top-color: var(--ok); } .f-box.is-no { border-top-color: var(--no); }
+.f-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.7rem; }
+.f-branch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+.f-branch > div { display: grid; gap: 0.4rem; align-content: start; }
+.f-tag { justify-self: start; font: 700 0.72rem/1 var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--c); color: var(--pn-ink, #fff); }
+.f-tag.ok { background: var(--ok); color: #fff; } .f-tag.no { background: var(--no); color: #fff; }
+:root[data-theme="dark"] .f-tag.ok, :root[data-theme="dark"] .f-tag.no { color: #0e1230; }
+.f-tw { overflow-x: auto; border-radius: 12px; border: 1px solid var(--panel-border); }
+.f-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; line-height: 1.5; }
+.f-table th { text-align: left; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--fg); font: 700 0.8rem/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.65rem 0.9rem; }
+.f-table td { padding: 0.65rem 0.9rem; border-top: 1px solid var(--panel-border); color: var(--muted); vertical-align: top; }
+.f-table td:first-child { color: var(--fg); font-weight: 700; white-space: nowrap; }
+.f-table .ok { color: var(--ok); font-weight: 700; } .f-table .no { color: var(--no); font-weight: 700; }
+.f-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.f-chips li { font: 700 0.82rem/1 var(--f-body); padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--fg); }
+.f-note { display: flex; gap: 0.8rem; align-items: flex-start; background: color-mix(in srgb, var(--c) 12%, transparent); border-left: 4px solid var(--c); border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.95rem; line-height: 1.55; color: var(--fg); }
+.f-note b { color: var(--c); white-space: nowrap; }
+.f-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.f-lane { display: grid; gap: 0.5rem; align-content: start; }
+.f-lane > .f-flow { flex-direction: column; }
+.f-lane > .f-flow .f-arrow { transform: rotate(90deg); }
+@media (max-width: 760px) {
+  .f-flow { flex-direction: column; }
+  .f-flow > .f-box { flex: none; }
+  .f-arrow { transform: rotate(90deg); }
+  .f-branch, .f-pair { grid-template-columns: minmax(0, 1fr); }
+  .f-table td:first-child { white-space: normal; }
+}
+
+.f-decide { --ln: color-mix(in srgb, var(--fg) 38%, transparent); --st: 1.4rem; display: grid; grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1.6fr); grid-template-rows: repeat(2, auto); gap: 0.7rem 0; align-items: stretch; margin-top: 0.4rem; }
+.f-decide .f-q { grid-column: 1; grid-row: 1 / span 2; align-self: center; position: relative; }
+.f-decide .f-q::after { content: ""; position: absolute; left: 100%; top: 50%; width: var(--st); height: 2px; margin-top: -1px; background: var(--ln); }
+.f-decide .f-lbl { grid-column: 2; position: relative; min-height: 2rem; background: linear-gradient(var(--ln), var(--ln)) var(--st) 50% / calc(100% - var(--st)) 2px no-repeat; }
+.f-decide .f-lbl::before { content: ""; position: absolute; left: var(--st); width: 2px; background: var(--ln); }
+.f-decide .f-lbl.y::before { top: 50%; bottom: -0.7rem; }
+.f-decide .f-lbl.n::before { top: -0.7rem; bottom: 50%; }
+.f-decide .f-lbl::after { content: ""; position: absolute; right: 0; top: 50%; margin-top: -5px; border-left: 9px solid var(--ln); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.f-decide .f-lbl .f-tag { position: absolute; left: calc(var(--st) + (100% - var(--st)) / 2); top: 50%; transform: translate(-50%, -50%); z-index: 1; }
+.f-decide .f-out { grid-column: 3; }
+.f-decide .y { grid-row: 1; }
+.f-decide .n { grid-row: 2; }
+@media (max-width: 760px) {
+  .f-decide { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0; }
+  .f-decide .f-q, .f-decide .f-lbl, .f-decide .f-out { grid-column: 1; grid-row: auto !important; }
+  .f-decide .f-q::after, .f-decide .f-lbl::before { display: none; }
+  .f-decide .f-lbl { height: 3.4rem; background: linear-gradient(var(--ln), var(--ln)) 50% 0 / 2px 100% no-repeat; }
+  .f-decide .f-lbl::after { right: auto; left: 50%; top: auto; bottom: 0; margin: 0 0 0 -5px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 9px solid var(--ln); border-bottom: 0; }
+  .f-decide .f-lbl .f-tag { left: 50%; }
+  .f-decide .f-out + .f-lbl { margin-top: 0.5rem; }
+  .f-decide .f-lbl { margin-bottom: 0.15rem; }
+}
 /* Pause button for the animated sky */
 .pause-btn { position: fixed; right: max(14px, env(safe-area-inset-right)); top: calc(env(safe-area-inset-top, 0px) + 78px); z-index: 20; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: transparent; border: 1px solid var(--panel-border); color: var(--fg); opacity: 0.6; cursor: pointer; transition: opacity .2s, background .2s; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .pause-btn:hover, .pause-btn:focus-visible { opacity: 1; background: rgba(255,255,255,0.14); }
@@ -630,13 +851,8 @@ html.modal-open { overflow: hidden; }
 .pause-btn .i-play { display: none; }
 .pause-btn[aria-pressed="true"] .i-play { display: block; }
 .pause-btn[aria-pressed="true"] .i-pause { display: none; }
-/* SEASON-TEST-START (temporary tester, remove with the markup and script block of the same name) */
-.season-test { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; max-width: calc(100vw - 24px); padding: 0.4rem 0.5rem; border-radius: 14px; background: var(--bar); border: 1px solid var(--panel-border); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 500 0.68rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.season-test button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--fg); background: transparent; border: 1px solid var(--panel-border); border-radius: 999px; padding: 0.4rem 0.6rem; cursor: pointer; }
-.season-test button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-/* SEASON-TEST-END */
 
-footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76rem; color: var(--muted); }
+footer { text-align: center; padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76rem; color: var(--muted); }
 
 @media (max-width: 920px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -652,7 +868,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
 }
 /* Phones: blur behind moving canvas is the most expensive thing on the page, so drop it. */
 @media (max-width: 820px), (pointer: coarse) {
-  header.top, .panel, .pause-btn, .season-test { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  header.top, .panel, .pause-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root[data-season] header.top { background-image: linear-gradient(rgba(255,255,255,0.38), rgba(255,255,255,0.38)); }
   .modal::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
@@ -664,16 +880,6 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
   <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.7.7 0 0 0 1.07.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 4 2.2z"/></svg>
 </button>
-<!-- SEASON-TEST-START -->
-<div class="season-test" role="group" aria-label="Season test (Day scene)">
-  <span>Season test</span>
-  <button type="button" data-season="auto" aria-pressed="true">Auto</button>
-  <button type="button" data-season="spring" aria-pressed="false">Spring</button>
-  <button type="button" data-season="summer" aria-pressed="false">Summer</button>
-  <button type="button" data-season="autumn" aria-pressed="false">Autumn</button>
-  <button type="button" data-season="winter" aria-pressed="false">Winter</button>
-</div>
-<!-- SEASON-TEST-END -->
 
 <header class="top">
   <div class="wrap bar">
@@ -681,7 +887,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     <nav aria-label="Sections">
       <ul>
         <li><a href="#home">Home</a></li>
-        <li><a href="#all-projects">Projects</a></li>
+        <li><a href="#process">Workflow</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button type="button" class="navbtn" data-cv-open aria-haspopup="dialog">CV</button></li>
@@ -705,36 +911,35 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   <span id="home" aria-hidden="true"></span>
   <section id="projects">
     <div class="wrap">
-      <h2>Game Projects</h2>
+      <div class="sec-head"><h2>Selected projects</h2><a class="btn" href="#all-projects">View all projects</a></div>
       <div class="strip" id="strip"></div>
-      <div class="more"><a class="btn" href="#all-projects">View all 15 projects</a></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>Workflow</h2>
+      <ol class="pr-flow"><li class="pr-step" style="--c:var(--pc1)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg><span class="pr-n">1</span></span><h4>Story Setup</h4><p>Where, what happens, which characters</p></li><li class="pr-step" style="--c:var(--pc2)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span class="pr-n">2</span></span><h4>Art Documentation</h4><p>Detailed briefs with references</p></li><li class="pr-step" style="--c:var(--pc3)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6.5 12h.01M17.5 12h.01"/></svg><span class="pr-n">3</span></span><h4>Economy Design</h4><p>Google Sheets model for pacing</p></li><li class="pr-step" style="--c:var(--pc4)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="pr-n">4</span></span><h4>Dialogues and Quests</h4><p>Dialogues, then the quest chain</p></li><li class="pr-step" style="--c:var(--pc5)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="pr-n">5</span></span><h4>Level Design</h4><p>Layout of the new area</p></li><li class="pr-step" style="--c:var(--pc6)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg><span class="pr-n">6</span></span><h4>Database Configuration</h4><p>Variables for quest-triggered object spawning/despawning</p></li><li class="pr-step" style="--c:var(--pc1)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15a.7.7 0 0 0 1.07.6l11-7.5a.7.7 0 0 0 0-1.2l-11-7.5A.7.7 0 0 0 7 4.5z"/></svg><span class="pr-n">7</span></span><h4>Playtest and Tune</h4><p>Testing and rebalancing economy, levels, and quest order via feedback and math</p></li><li class="pr-step" style="--c:var(--pc2)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h13l-2.5 4L18 12H5"/></svg><span class="pr-n">8</span></span><h4>Production &amp; Release</h4><p>The update goes live</p></li><li class="pr-step" style="--c:var(--pc3)"><span class="pr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="pr-n">9</span></span><h4>Live-Ops Analytics and Monitoring</h4><p>Feedback, KPIs, adjustments</p></li></ol>
+      <p class="pr-loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span>Then the cycle repeats with the next update</span></p>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap">
-      <h2>About</h2>
-      <div class="about">
+      <div class="about2">
         <div class="avatar" role="img" aria-label="Portrait of Anastasiia Minenko"><img src="data:image/jpeg;base64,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" alt=""></div>
-        <div class="about-copy">
-          <p>Hello, I'm Anastasiia! I'm a Game Designer with 4+ years of experience in F2P LiveOps, leading end-to-end design of 15+ content updates released every two months for a farm and city builder with 150k active users. I'm based in Malmö, Sweden.</p>
-          <p>I combine narrative, quest, and level design with economy balancing and hands-on implementation in the game database, working with artists and technical designers from concept to release.</p>
-          <p>I hold a Master's and a Bachelor's degree in Computer Science and have hands-on Unity experience, which helps me work closely with programmers and write designs they can build.</p>
-          <div class="cta" style="margin-top:0.6rem"><button class="btn" type="button" data-cv-open aria-haspopup="dialog">Open CV</button></div>
-        </div>
-      </div>
-      <div class="panel skills">
-        <div>
-          <h3>Design</h3>
-          <ul class="chips"><li>Narrative design</li><li>Quest design</li><li>F2P economy design</li><li>Level design</li></ul>
-        </div>
-        <div>
-          <h3>Tools and code</h3>
-          <ul class="chips"><li>C#/Unity 3D</li><li>JavaScript</li><li>HTML/CSS</li><li>Git/GitHub</li><li>Navicat</li><li>Software testing</li><li>Jira/Confluence</li><li>Google Spreadsheets</li></ul>
-        </div>
-        <div>
-          <h3>Languages</h3>
-          <ul class="chips"><li>Ukrainian (Native)</li><li>Russian (Native)</li><li>English (C1)</li><li>Swedish (A2)</li></ul>
+        <div class="about2-cols">
+          <div class="about2-copy">
+            <h2>About</h2>
+            <p>I have 4+ years of experience in F2P LiveOps, leading end-to-end design of 15+ content updates released every two months for a farm and city builder with 150k active users. I'm based in Malmö, Sweden.</p>
+            <p>I combine narrative, quest, and level design with economy balancing and hands-on implementation in the game database, working with artists and technical designers from concept to release.</p>
+            <p>I hold a Master's and a Bachelor's degree in Computer Science and have hands-on Unity experience, which helps me work closely with programmers and write designs they can build.</p>
+            <div class="cta"><button class="btn" type="button" data-cv-open aria-haspopup="dialog">Open CV</button></div>
+          </div>
+          <div class="about2-skills">
+            <h3>Skills &amp; Tools</h3>
+            <ul class="sk-grid"><li><span class="sk-ico" style="--c:var(--pc1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></span><span class="sk-name">Narrative design</span></li><li><span class="sk-ico" style="--c:var(--pc1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg></span><span class="sk-name">Quest design</span></li><li><span class="sk-ico" style="--c:var(--pc1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 10a2 2 0 0 1 2-1.5h1.3a1.7 1.7 0 0 1 0 3.5h-1.6a1.7 1.7 0 0 0 0 3.5h1.5a2 2 0 0 0 2-1.5"/></svg></span><span class="sk-name">F2P economy design</span></li><li><span class="sk-ico" style="--c:var(--pc1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="sk-name">Level design</span></li><li><span class="sk-ico" style="--c:var(--pc3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><span class="sk-name">C# / Unity 3D</span></li><li><span class="sk-ico" style="--c:var(--pc3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4c-2 0-3 1-3 3v2c0 1.500-1 3-2 3 1 0 2 1.500 2 3v2c0 2 1 3 3 3"/><path d="M15 4c2 0 3 1 3 3v2c0 1.500 1 3 2 3-1 0-2 1.500-2 3v2c0 2-1 3-3 3"/></svg></span><span class="sk-name">JavaScript</span></li><li><span class="sk-ico" style="--c:var(--pc3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span><span class="sk-name">HTML / CSS</span></li><li><span class="sk-ico" style="--c:var(--pc3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg></span><span class="sk-name">Git / GitHub</span></li><li><span class="sk-ico" style="--c:var(--pc2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.700 3.100 3 7 3s7-1.300 7-3V6"/><path d="M5 12v6c0 1.700 3.100 3 7 3s7-1.300 7-3v-6"/></svg></span><span class="sk-name">Navicat</span></li><li><span class="sk-ico" style="--c:var(--pc2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sk-name">Software testing</span></li><li><span class="sk-ico" style="--c:var(--pc2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M6 8v3M12 8v6M18 8v2"/></svg></span><span class="sk-name">Jira / Confluence</span></li><li><span class="sk-ico" style="--c:var(--pc2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span class="sk-name">Google Sheets</span></li><li><span class="sk-ico" style="--c:var(--pc4)">EN</span><span class="sk-name">English (C1)</span></li><li><span class="sk-ico" style="--c:var(--pc4)">SV</span><span class="sk-name">Swedish (A2)</span></li><li><span class="sk-ico" style="--c:var(--pc4)">UA</span><span class="sk-name">Ukrainian (Native)</span></li><li><span class="sk-ico" style="--c:var(--pc4)">RU</span><span class="sk-name">Russian (Native)</span></li></ul>
+          </div>
         </div>
       </div>
     </div>
@@ -743,7 +948,6 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   <section id="contact">
     <div class="wrap">
       <h2>Contact</h2>
-      <p class="c-intro">Interested in working together? Feel free to reach out.</p>
       <div class="c-grid">
         <div class="panel c-card">
           <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
@@ -762,10 +966,6 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
           <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l2 3.5h9.5L12 16.5z"/><path d="M5.5 15l6-11h3.5l6 11z"/></svg></span>
           <div class="c-text"><span class="c-k">ArtStation</span><span class="c-v">ana_minenko.artstation.com</span></div>
         </a>
-        <div class="panel c-card">
-          <span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          <div class="c-text"><span class="c-k">Location</span><span class="c-v">Malmö, Sweden</span></div>
-        </div>
       </div>
     </div>
   </section>
@@ -783,7 +983,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
 </main>
 
 <footer>
-  <div class="wrap">Designed and built by Anastasiia Minenko ©</div>
+  <div class="wrap">© 2026 Anastasiia Minenko</div>
 </footer>
 
 <dialog id="cv" class="modal cv" aria-labelledby="cv-title">
@@ -799,7 +999,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     </div>
     <div class="m-logo cv-photo" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt=""></div>
     <div class="m-meta cv-contact">
-      <span>Sweden, Malmö</span>
+      <span>Malmö, Sweden</span>
       <span>+(46) 070-01-460-74</span>
       <span>anastasiia.minenko@gmail.com</span>
       <span><a href="https://github.com/AnastasiiaMinenko" target="_blank" rel="noopener">github.com/AnastasiiaMinenko</a></span>
@@ -812,13 +1012,13 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
 
     <h3 class="cv-h">Work Experience</h3>
     <div class="m-block">
-      <div class="cv-row"><h4>QS Games | Game Systems Designer</h4><span class="cv-date">July 2022 – December 2026</span></div>
-      <p>Worked on the ongoing development and LiveOps of <a href="http://farland.quartsoft.com" target="_blank" rel="noopener">Farland</a> (F2P Farm &amp; City Builder), focusing on bi-monthly content updates for a global player base of 150k active users. My responsibilities consisted of:</p>
+      <div class="cv-row"><h4>QS Games | System Game Designer</h4><span class="cv-date">July 2022 – December 2026</span></div>
+      <p>Worked on the ongoing development and LiveOps of <a href="http://farland.quartsoft.com" target="_blank" rel="noopener">Farland</a> (F2P Farm &amp; City Builder), focusing on content updates released every two months for a global player base of 150k active users. My responsibilities consisted of:</p>
       <ul class="cv-list">
-        <li><b>Ownership:</b> Led end-to-end design of 15+ live-ops updates on a bi-monthly release cycle, coordinating artists and technical designers from concept to launch</li>
+        <li><b>Ownership:</b> Led end-to-end design of 15+ live-ops updates on a two-month release cycle, coordinating artists and technical designers from concept to launch</li>
         <li><b>Concept:</b> Defined the theme, setting, and environment presets, then pitched and iterated with the producer and art team</li>
         <li><b>Art direction:</b> Authored art briefs, technical specs, and visual references to keep 2D/3D assets consistent with each update's theme</li>
-        <li><b>Narrative and Quest design:</b> Wrote episodic stories, character rosters, quest chains, and dialogue for new and existing characters</li>
+        <li><b>Narrative and quest design:</b> Wrote episodic stories, character rosters, quest chains, and dialogue for new and existing characters</li>
         <li><b>Economy design and balance:</b> Modeled economy and pacing in Google Sheets with formula-driven tools to hit per-update revenue and playtime targets, then tuned rewards and pacing in later updates based on player behavior and feedback</li>
         <li><b>Level design:</b> Built new playable areas that combine environmental storytelling with clear quest flow and progression</li>
         <li><b>Implementation:</b> Configured quest logic and world states in the game database (Navicat), scripting conditional variables to spawn and despawn objects at specific coordinates and quest milestones</li>
@@ -827,9 +1027,8 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     </div>
     <div class="m-block">
       <div class="cv-row"><h4>Sigma Software | Intern Unity Developer</h4><span class="cv-date">September 2021 – December 2021</span></div>
-      <p>At this internship I was creating a Unity game in the genre real time strategy.</p>
       <ul class="cv-list">
-        <li>Developed a Real-Time Strategy (RTS) prototype in Unity, focusing on core gameplay systems and technical implementation.</li>
+        <li>Developed a real-time strategy (RTS) prototype in Unity, focusing on core gameplay systems and technical implementation.</li>
         <li>Applied OOP, SOLID, and Design Patterns (Observer, State, Strategy, Command).</li>
         <li>Collaborated via GitHub for version control and project management.</li>
       </ul>
@@ -844,19 +1043,28 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     <h3 class="cv-h">Skills</h3>
     <div class="cv-cols cv-cols-4">
       <ul class="cv-list"><li>Narrative Design</li><li>Quest Design</li><li>F2P Economy Design</li><li>Level Design</li></ul>
-      <ul class="cv-list"><li>Navicat</li><li>Software Testing</li><li>Jira/Confluence</li><li>Google Spreadsheets</li></ul>
-      <ul class="cv-list"><li>C#/Unity 3D</li><li>JavaScript</li><li>HTML/CSS</li><li>Git/GitHub</li></ul>
+      <ul class="cv-list"><li>Navicat</li><li>Software Testing</li><li>Jira / Confluence</li><li>Google Sheets</li></ul>
+      <ul class="cv-list"><li>C# / Unity 3D</li><li>JavaScript</li><li>HTML / CSS</li><li>Git / GitHub</li></ul>
       <ul class="cv-list"><li>Ukrainian (Native)</li><li>Russian (Native)</li><li>English (C1)</li><li>Swedish (A2)</li></ul>
     </div>
 
     <h3 class="cv-h">Courses</h3>
     <ul class="cv-list cv-cols">
-      <li><i>2023</i> | The Web Developer Bootcamp 2023 by <a href="https://www.udemy.com/course/the-web-developer-bootcamp/" target="_blank" rel="noopener">Udemy</a> (63.5h)</li>
+      <li><i>2023</i> | The Web Developer Bootcamp by <a href="https://www.udemy.com/course/the-web-developer-bootcamp/" target="_blank" rel="noopener">Udemy</a> (63.5h)</li>
       <li><i>2020</i> | Software testing foundations by SnoopSchool (30h)</li>
       <li><i>2023</i> | JavaScript Algorithms and Data Structures by FreeCodeCamp</li>
       <li><i>2018</i> | Programming in C++ (50h)</li>
     </ul>
   </div>
+</dialog>
+
+<dialog id="proc" class="modal proc" aria-labelledby="p-title">
+  <button class="m-close" id="p-close" type="button" aria-label="Close">&times;</button>
+  <div class="m-head">
+    <h2 id="p-title"></h2>
+    <div class="m-nav"><button class="m-arrow" id="p-prev" type="button" aria-label="Previous stage">&#8249;</button><p class="m-sub" id="p-sub"></p><button class="m-arrow" id="p-next" type="button" aria-label="Next stage">&#8250;</button></div>
+  </div>
+  <div class="m-body" id="p-body"></div>
 </dialog>
 
 <dialog id="zoom" class="zb" aria-label="Zoomed picture">
@@ -872,6 +1080,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     <div>
       <h2 id="m-title"></h2>
       <p class="m-sub" id="m-sub"></p>
+      <div class="m-nav" id="m-navrow" hidden><button class="m-arrow" id="m-prev" type="button" aria-label="Previous project">&#8249;</button><span class="m-count" id="m-count"></span><button class="m-arrow" id="m-next" type="button" aria-label="Next project">&#8250;</button></div>
     </div>
   </div>
   <div class="m-body">
@@ -891,10 +1100,10 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
   var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  try {
-    var saved = localStorage.getItem('scene');
-    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
-  } catch (e) {}
+  /* Day or Night follows the visitor's local time (07:00 to 18:00 is Day). A click on the switch overrides it until the page is reloaded. */
+  var manualScene = false;
+  function timeTheme() { var h = new Date().getHours(); return (h >= 7 && h < 18) ? 'light' : 'dark'; }
+  root.setAttribute('data-theme', timeTheme());
 
   function isNight() {
     var t = root.getAttribute('data-theme');
@@ -922,7 +1131,6 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   var t = 0, last = 0, nextShoot = 4, raf = 0;
   var target = isNight() ? 1 : 0, mix = target;
   var season = 'winter', prevSeason = 'winter', seasonK = 1;
-  var seasonTest = 'auto'; /* SEASON-TEST: temporary override, null/auto = real calendar */
   var LEAF_COLORS = ['214,84,28', '232,132,36', '196,52,40', '242,186,56', '168,92,36', '222,110,30'];
   var BLOSSOM_COLORS = ['255,184,206', '255,206,222', '250,160,190', '255,226,236', '247,172,200'];
   var PETAL_COLORS = ['255,150,190', '255,255,255', '255,224,90', '182,120,222', '232,70,82', '255,160,72', '250,214,236'];
@@ -954,7 +1162,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     if (m <= 7) return 'summer';
     return 'autumn';
   }
-  function currentSeason() { return seasonTest && seasonTest !== 'auto' ? seasonTest : realSeason(); }
+  function currentSeason() { return realSeason(); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function newPart(fromTop) {
     if (season === 'summer') {
@@ -974,19 +1182,21 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
       };
     }
     var kind = season === 'autumn' ? 'leaf' : 'blossom';
-    var r = kind === 'leaf' ? 7 + Math.random() * 8 : 5 + Math.random() * 5;
+    var maple = kind === 'leaf' && Math.random() < 0.65;
+    var r = kind === 'leaf' ? (maple ? 9 + Math.random() * 8 : 7 + Math.random() * 7) : 5 + Math.random() * 5;
     return {
       kind: kind,
+      maple: maple,
       x: Math.random(),
       y: fromTop ? -0.04 : Math.random(),
       r: r,
       col: kind === 'leaf' ? pick(LEAF_COLORS) : pick(BLOSSOM_COLORS),
-      v: kind === 'leaf' ? 34 + Math.random() * 40 : 26 + Math.random() * 34,
+      v: 26 + Math.random() * 34,
       ph: Math.random() * 6.28,
       fr: 0.5 + Math.random() * 1.1,
       amp: 10 + Math.random() * 22,
       rot: Math.random() * 6.28,
-      vr: (Math.random() - 0.5) * (kind === 'leaf' ? 1.6 : 1.2),
+      vr: (Math.random() - 0.5) * 1.2,
       a: 0.75 + Math.random() * 0.25
     };
   }
@@ -1007,7 +1217,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   function resetParts() {
     parts = []; birds = [];
     if (season === 'winter') return;
-    var n = season === 'autumn' ? clamp(Math.round(W * H / 15000), 28, 100)
+    var n = season === 'autumn' ? clamp(Math.round(W * H / 34000), 14, 42)
           : season === 'summer' ? clamp(Math.round(W * H / 24000), 24, 56)
           : clamp(Math.round(W * H / 9500), 45, 150);
     if (lite()) n = Math.round(n * 0.6);
@@ -1058,7 +1268,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   }
 
   var DAY = {
-    winter: { stops: [[0, '#8fb1d1'], [0.55, '#bcd4e7'], [1, '#e8f0f7']] },
+    winter: { stops: [[0, '#c4b4c4'], [0.5, '#e6d6d6'], [1, '#f8efe8']] },
     autumn: { stops: [[0, '#fbe5c6'], [0.5, '#f2c391'], [1, '#e9a263']] },
     spring: { stops: [[0, '#f4c3d6'], [0.5, '#d9dff2'], [1, '#e6f1fa']] },
     summer: { stops: [[0, '#3f90e6'], [0.3, '#6db6f3'], [0.62, '#a6d5f8'], [0.84, '#d4ecf0'], [1, '#b9e0a8'] ] }
@@ -1070,8 +1280,8 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     ctx.fillRect(0, 0, W, H);
     var big = Math.max(W, H);
     if (s === 'winter') {
-      glow(W * 0.82 + Math.sin(t * 0.07) * W * 0.03, H * 0.1, big * 0.55, '255,248,230', 0.6);
-      glow(W * 0.15 + Math.cos(t * 0.05) * W * 0.04, H * 0.45, big * 0.4, '255,255,255', 0.22);
+      glow(W * 0.82 + Math.sin(t * 0.07) * W * 0.03, H * 0.1, big * 0.55, '255,226,190', 0.65);
+      glow(W * 0.15 + Math.cos(t * 0.05) * W * 0.04, H * 0.45, big * 0.4, '255,236,226', 0.28);
     } else if (s === 'autumn') {
       glow(W * 0.85 + Math.sin(t * 0.07) * W * 0.03, H * 0.08, big * 0.6, '255,196,110', 0.65);
       glow(W * 0.12 + Math.cos(t * 0.05) * W * 0.04, H * 0.6, big * 0.5, '230,110,50', 0.22);
@@ -1232,6 +1442,18 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     ctx.quadraticCurveTo(-r * 0.85, -r * 0.2, 0, -r);
     ctx.closePath();
   }
+  var MAPLE = (function () {
+    var half = [[0, -1], [0.17, -0.6], [0.4, -0.68], [0.34, -0.3], [0.74, -0.42], [0.6, -0.08], [0.98, 0.02], [0.52, 0.28], [0.58, 0.5], [0.2, 0.42], [0.06, 0.55], [0.05, 1.0]];
+    var pts = half.slice();
+    for (var i = half.length - 2; i > 0; i--) pts.push([-half[i][0], half[i][1]]);
+    return pts;
+  })();
+  function maplePath(r) {
+    ctx.beginPath();
+    ctx.moveTo(MAPLE[0][0] * r, MAPLE[0][1] * r);
+    for (var i = 1; i < MAPLE.length; i++) ctx.lineTo(MAPLE[i][0] * r, MAPLE[i][1] * r);
+    ctx.closePath();
+  }
   function blossomPath(r) {
     ctx.beginPath();
     ctx.moveTo(0, -r * 0.55);
@@ -1242,7 +1464,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   }
   /* Leaves, blossom petals or flower petals tumble down and drift on a slow wind. */
   function drawFall(dt, k) {
-    var wind = (season === 'autumn' ? 14 : 8) + Math.sin(t * 0.21) * 12;
+    var wind = 8 + Math.sin(t * 0.21) * 12;
     for (var i = 0; i < parts.length; i++) {
       var f = parts[i];
       f.y += f.v * dt / H;
@@ -1297,7 +1519,13 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
       ctx.scale(0.35 + 0.65 * Math.abs(flip), 1);
       ctx.globalAlpha = f.a * k;
       ctx.fillStyle = 'rgb(' + f.col + ')';
-      if (f.kind === 'leaf') {
+      if (f.kind === 'leaf' && f.maple) {
+        maplePath(f.r); ctx.fill();
+        ctx.globalAlpha = 0.4 * f.a * k;
+        ctx.strokeStyle = 'rgba(90,30,10,0.85)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(0, -f.r * 0.8); ctx.lineTo(0, f.r); ctx.moveTo(0, f.r * 0.2); ctx.lineTo(f.r * 0.6, -f.r * 0.25); ctx.moveTo(0, f.r * 0.2); ctx.lineTo(-f.r * 0.6, -f.r * 0.25); ctx.stroke();
+      } else if (f.kind === 'leaf') {
         leafPath(f.r); ctx.fill();
         ctx.globalAlpha = 0.45 * f.a * k;
         ctx.strokeStyle = 'rgba(90,40,10,0.8)';
@@ -1428,12 +1656,17 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-scene') === 'night' ? 'dark' : 'light';
+      manualScene = true;
       root.setAttribute('data-theme', v);
-      try { localStorage.setItem('scene', v); } catch (e) {}
       sync();
       setTarget();
     });
   });
+  setInterval(function () {
+    if (manualScene) return;
+    var v = timeTheme();
+    if (root.getAttribute('data-theme') !== v) { root.setAttribute('data-theme', v); sync(); setTarget(); }
+  }, 60000);
   function applySeason() {
     var s = currentSeason(); needDraw = true;
     root.setAttribute('data-season', s);
@@ -1446,16 +1679,6 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     resetParts();
     if (mqReduce.matches) draw(0);
   }
-  /* SEASON-TEST-START */
-  var seasonBtns = document.querySelectorAll('[data-season]');
-  seasonBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      seasonTest = b.getAttribute('data-season');
-      seasonBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      applySeason();
-    });
-  });
-  /* SEASON-TEST-END */
   setInterval(applySeason, 3600000); /* follows the real calendar when left open */
   function onSystemChange() { sync(); setTarget(); }
   if (mqDark.addEventListener) mqDark.addEventListener('change', onSystemChange);
@@ -1472,44 +1695,44 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
 
   /* ---------- Project pop-up ---------- */
   var PROJECTS = [
-    { cls: 't1', mono: 'TE', title: 'Twilight Eternity', img: 'img/twilight-eternity.jpg', yt: 'https://youtu.be/8Rf314KE9j4', sub: 'A content update for Farland, a F2P Farm and City Builder',
+    { cls: 't1', mono: 'TE', title: 'Twilight Eternity', img: 'img/twilight-eternity.jpg', yt: 'https://youtu.be/8Rf314KE9j4', sub: 'A content update for Farland, an F2P Farm and City Builder',
       role: 'System Game Designer', team: 'Cross-functional team', engine: 'In-house engine', year: '',
       ctx: 'Farland · Content update', tools: ['Google Sheets', 'Jira', 'Adobe Animate'],
-      intro: 'One of the bi-monthly content updates for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
+      intro: 'One of the content updates released every two months for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
       blocks: [
         { h: 'Design Lead', ps: ['Coordinated a dedicated team of artists and technical designers to take the update from concept to release, and wrote the task briefs that kept every asset aligned with the theme.'] },
         { h: 'Narrative and Levels', ps: ['Developed the story arc, quests and character dialogues, and built the levels for the new locations so that environmental storytelling supports the gameplay progression.'] },
         { h: 'Balance and Documentation', ps: ['Balanced the update economy with mathematical formulas, kept the Game Design Documentation up to date as the single source for the team, and integrated graphics and animations into the game engine.'] }
       ] },
-    { cls: 't2', mono: 'CA', title: 'Celestial Abode', img: 'img/celestial-abode.jpg', yt: 'https://youtu.be/v6OZ23c3hOk', sub: 'A content update for Farland, a F2P Farm and City Builder',
+    { cls: 't2', mono: 'CA', title: 'Celestial Abode', img: 'img/celestial-abode.jpg', yt: 'https://youtu.be/v6OZ23c3hOk', sub: 'A content update for Farland, an F2P Farm and City Builder',
       role: 'System Game Designer', team: 'Cross-functional team', engine: 'In-house engine', year: '',
       ctx: 'Farland · Content update', tools: ['Google Sheets', 'Jira', 'Adobe Animate'],
-      intro: 'One of the bi-monthly content updates for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
+      intro: 'One of the content updates released every two months for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
       blocks: [
         { h: 'Design Lead', ps: ['Coordinated a dedicated team of artists and technical designers to take the update from concept to release, and wrote the task briefs that kept every asset aligned with the theme.'] },
         { h: 'Narrative and Levels', ps: ['Developed the story arc, quests and character dialogues, and built the levels for the new locations so that environmental storytelling supports the gameplay progression.'] },
         { h: 'Balance and Documentation', ps: ['Balanced the update economy with mathematical formulas, kept the Game Design Documentation up to date as the single source for the team, and integrated graphics and animations into the game engine.'] }
       ] },
-    { cls: 't3', mono: 'LC', title: 'Love of the Last Century', img: 'img/love-of-the-last-century.jpg', yt: 'https://youtu.be/a7IlZdM1z3E', sub: 'A content update for Farland, a F2P Farm and City Builder',
+    { cls: 't3', mono: 'LC', title: 'Love of the Last Century', img: 'img/love-of-the-last-century.jpg', yt: 'https://youtu.be/a7IlZdM1z3E', sub: 'A content update for Farland, an F2P Farm and City Builder',
       role: 'System Game Designer', team: 'Cross-functional team', engine: 'In-house engine', year: '',
       ctx: 'Farland · Content update', tools: ['Google Sheets', 'Jira', 'Adobe Animate'],
-      intro: 'One of the bi-monthly content updates for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
+      intro: 'One of the content updates released every two months for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
       blocks: [
         { h: 'Design Lead', ps: ['Coordinated a dedicated team of artists and technical designers to take the update from concept to release, and wrote the task briefs that kept every asset aligned with the theme.'] },
         { h: 'Narrative and Levels', ps: ['Developed the story arc, quests and character dialogues, and built the levels for the new locations so that environmental storytelling supports the gameplay progression.'] },
         { h: 'Balance and Documentation', ps: ['Balanced the update economy with mathematical formulas, kept the Game Design Documentation up to date as the single source for the team, and integrated graphics and animations into the game engine.'] }
       ] },
-    { cls: 't4', mono: 'GH', title: 'Ghost Hunt', img: 'img/ghost-hunt.jpg', yt: 'https://youtu.be/OU-DUzkXXsw', sub: 'A content update for Farland, a F2P Farm and City Builder',
+    { cls: 't4', mono: 'GH', title: 'Ghost Hunt', img: 'img/ghost-hunt.jpg', yt: 'https://youtu.be/OU-DUzkXXsw', sub: 'A content update for Farland, an F2P Farm and City Builder',
       role: 'System Game Designer', team: 'Cross-functional team', engine: 'In-house engine', year: '',
       ctx: 'Farland · Content update', tools: ['Google Sheets', 'Jira', 'Adobe Animate'],
-      intro: 'One of the bi-monthly content updates for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
+      intro: 'One of the content updates released every two months for Farland, a free-to-play farm and city builder with 150k active users and a global player base.',
       blocks: [
         { h: 'Design Lead', ps: ['Coordinated a dedicated team of artists and technical designers to take the update from concept to release, and wrote the task briefs that kept every asset aligned with the theme.'] },
         { h: 'Narrative and Levels', ps: ['Developed the story arc, quests and character dialogues, and built the levels for the new locations so that environmental storytelling supports the gameplay progression.'] },
         { h: 'Balance and Documentation', ps: ['Balanced the update economy with mathematical formulas, kept the Game Design Documentation up to date as the single source for the team, and integrated graphics and animations into the game engine.'] }
       ] },
   ];
-  var STORIES = {"Cold Invitation": ["When Mia and Johann discover a mysterious, frost-covered chest containing an ice rune, players prepare warm gear and use the artifact to activate a portal on a nearby hill. Crossing and repairing a crumbling Bifrost bridge, they meet the portal master Heimdall, who teleports them to the frozen realm of Niflheim to find the chest's rightful owner. After questioning snow dwarves and icy trolls, the players' search leads them to the grand glacial castle, where an ice elemental reveals the chest was actually a magical invitation, prompting players to help throw a grand winter festival for both dwarves and frost creatures."], "Ghost Hunt": ["Teaming up with a monster-obsessed aristocrat and a ghost hunter, players get the keys from a creepy caretaker to explore an eerie, cobweb-filled estate. Inside, they befriend a hungry \"zombie\" in the kitchen and investigate ghostly sightings across the main hall, a spooky nursery, and a basement full of strange gadgets, only to discover the monsters are actually teenagers in costumes who had come looking for treasure but were scared off by the players. However, the estate turns out to be haunted after all, and the ghosts themselves wanted players to find a hidden treasure room at the very top of the tower."], "Twilight Eternity": ["Zhdana comes to players shaken up by strange dreams pulling her toward the Twilight Tree, haunted by a witch's words and the feeling that ancient magic is taking over her. Hoping for answers, she asks players to go with her to see the twilight fairies.", "Players teleport there, get past the fairy guards, and climb up inside the tree to meet the Twilight Forest Queen. She agrees to help Zhdana, but only if players retrieve a stolen artifact from a giant mushroom that is trying to turn the whole forest into fungi. On the way, players travel through a glowing mushroom forest, calming down the local creatures and answering riddles from a puzzle-loving dragon. When players finally confront the giant mushroom, they realize it doesn't even know how to use the artifact: it just stole it because it was tired of living in the tree's shadow. Players talk it into giving the artifact back, and returning it impresses the queen so much that she gladly helps Zhdana."], "Celestial Abode": ["Sent on an expedition by Carlos, players team up with his friends Yuki and Aoki to find a legendary Air Temple. Starting in a quiet village where they restore local workshops and teahouses, their journey leads up a sakura-covered mountain slope and through a dense bamboo forest, proving their peaceful intentions to a shape-shifting Kitsune and elusive Kodama forest spirits along the way. After passing a temple of floating, meditating monks and learning to drift through the Valley of Mists with the help of the smoke spirit Enenra, players finally reach the Temple of the Wind, appeasing the furious wind god Fujin with their newfound mist gift to earn safe passage home."], "Troll Troubles": ["Arriving at a Viking settlement, players reunite with old friends Johann and Mia, only to discover that trade caravans have halted because a key bridge was destroyed and its troll builder refuses to fix it until his missing wife is found. Venturing into the ancient woods to track her down, they encounter a stone golem, solve rune riddles, and follow clues to a hidden grotto containing a sunken Viking drakkar filled with legendary treasure. After crafting an enchanted key to unlock the ship's treasure chest, players use the artifact inside to free the troll's wife from a magical trap, reuniting the couple so they can rebuild the bridge and restore the settlement's trade route."], "In pursuit of the Golden Egg": ["Arriving in a festive town, players witness a cruel baronet cut funding for the local orphanage, leaving a girl named Raven desperate to win the annual Golden Egg Hunt to save her home, despite the baronet's lackeys rigging the contest for years. Teaming up with Raven's bashful old friend Brynn and a cheerful monk named Merin, players navigate the town's streets, bell tower, old mill, and surrounding woods while dodging fake clues planted by the baronet's men. After a mysterious encounter with a grazing sheep in the forest points players back to where their journey began, they solve a final set of riddles in the town square to uncover the Golden Egg hidden inside a local hero's statue, securing the prize and saving the orphanage just in time for Easter."], "Love of the Last Century": ["While preparing for Valentine's Day, a librarian named Marta discovers an old, anonymous love letter tucked inside a book and teams up with a shy, sincere newcomer to identify its authors. As they search for clues across town and grow closer, their investigation leads them to a carved bench in an old park, where a second letter reveals the romance actually belonged to Marta's own grandparents. Inspired by this timeless love story, the two confess their feelings to each other amid the glowing lanterns and fireworks of the town's celebration."], "Star Chase": ["Arriving at a snowed-in camp, players rescue a buried dwarf guide named Borek and team up with a young researcher, Yvaine, and a hunter, Haldr, to track a legendary creature. Navigating through ruined forests, broken bridges, and snow-covered mountain passes, the group frequently bickers over whether to study or capture their target before witnessing a meteorite crash on the summit. Although Haldr initially intends to catch the mysterious creature in one of his traps, seeing the Dusk Keeper up close changes his mind, prompting him to team up with Yvaine, dismantle the traps, and protect it from wild beasts as they help it find safety."], "Special Beer": ["During their annual trip to Oktoberfest, Johanna's friend Max mysteriously vanishes after drinking inside a strange, dimly lit beer tent called Höllenbräu. Teaming up with a local named Felix, who lost a friend the exact same way, Johanna investigates an abandoned archive and uncovers the legend of Franz Grimmer, a long-dead brewer whose tavern burned down with all its patrons inside. After drinking the cursed brew amid the ruins of the old brewery in the woods, they are transported into the fiery past. There, they extinguish the flames and give Grimmer's spirit the artistic recognition he craved, freeing all the trapped victims and returning everyone safely to the festival."], "A Gift or a Curse": ["Zhdana, who has a deep bond with nature, faces trouble when a cursed forest spirit begins haunting the woods near her village. She discovers the creature was once a man cursed by a witch tied to the felling of the sacred oak that housed the forest's protective soul. Performing a cleansing ritual, Zhdana breaks the curse and restores his humanity; he then willingly takes on the role of the forest's guardian, and soon after, the two fall in love and become engaged."], "Northern Settlement": ["Designed specifically for newcomers, this lightweight update keeps the story straightforward and relaxed, focusing instead on an engaging, reward-rich experience to help new players get started. Sent north by Helga to scout supplies and meet players' neighbors in the mountain Viking village of Varnfjord, players restore a local kitchen, tavern, and workshop to prepare for a trek through a snowy forest in search of the legendary Eye of Odin. At a crystal-blue lake, the trickster god Loki appears and offers a choice between Odin's perilous power or a cache of riches, letting players claim the treasure to bring home plenty of helpful resources."], "Blood Moon": ["Helga sends players to check in on her pen pal, Mina, at a massive castle where all kinds of monsters have gathered for Halloween. Once players get there, they find out Mina, a vampire, is secretly in love with a werewolf named David. Since their families are bitter rivals and Mina's parents are trying to marry her off to another vampire, the two decide to confess their feelings and run away to an abandoned cabin in the woods. In the end, Mina's gargoyle spills the secret to their parents. Realizing their kids' happiness matters more than an old feud, both families drop their pride, and Mina and David come back to celebrate Halloween with everyone."], "Temple of the Green Sun": ["After receiving a mysterious distress letter with only coordinates and a compass, players travel to a dense jungle where Carlos tells them that Emilia and her father vanished overnight. Tracking their clues deeper into the wild, players befriend a local tribe led by Maul, team up with a cute wallaby, and solve puzzles inside an ancient forgotten temple. Inside, players find Emilia and her father being worshipped as deities, only to learn that Maul orchestrated the kidnapping so he could practice his language skills and eventually marry her, leading to an apology and a peaceful compromise."], "Gods Problems": ["After a vision that Heimdall is in trouble, players travel to Asgard and discover that someone has stolen his Gjallarhorn, preventing him from sounding the warning for Ragnarok or traveling between realms. To reach Helheim, where the horn is hidden, players must first prove themselves to Odin by building a tavern in Valhalla to help the warriors prepare for battle, earning the right to borrow his eight-legged horse, Sleipnir. Upon reaching the bleak realm of Helheim, players trade Asgardian food to Hel in exchange for the horn, and upon returning it to Heimdall, they uncover that Loki was the culprit behind the theft all along."], "Under the Sea": ["Consuming seaweed from a message in a bottle transports players to an underwater realm, where they meet Wilford, a botanist aquant whose ancestor Irving predicted Atlantis' sinking, a catastrophe that mutated their breathing seaweed and left it flawed. Helping Wilford clean Irving's lab leads to creating Bima, an air-producing creature, while teaming up with Lincoln restores his family's restaurant and mends ties between Wilford and the other aquants over shared nighttime voices. Next, players help water-mage librarian Ayla clear stone-book shelves to uncover an ancient archive text hinting at an awakening entity and a summoning ritual. Performing the ritual in a secluded spot summons a tiny, weakened giant who apologizes for his hostile thoughts, which only true sea dwellers could hear, and accepts the aquants as kin."]};
+  var STORIES = {"Cold Invitation": ["When Mia and Johann discover a mysterious, frost-covered chest containing an ice rune, players prepare warm gear and use the artifact to activate a portal on a nearby hill. Crossing and repairing a crumbling Bifrost bridge, they meet the portal master Heimdall, who teleports them to the frozen realm of Niflheim to find the chest's rightful owner. After questioning snow dwarves and icy trolls, the players' search leads them to the grand glacial castle, where an ice elemental reveals the chest was actually a magical invitation, prompting players to help throw a grand winter festival for both dwarves and frost creatures."], "Ghost Hunt": ["Teaming up with a monster-obsessed aristocrat and a ghost hunter, players get the keys from a creepy caretaker to explore an eerie, cobweb-filled estate. Inside, they befriend a hungry \"zombie\" in the kitchen and investigate ghostly sightings across the main hall, a spooky nursery, and a basement full of strange gadgets, only to discover the monsters are actually teenagers in costumes who had come looking for treasure but were scared off by the players. However, the estate turns out to be haunted after all, and the ghosts themselves wanted players to find a hidden treasure room at the very top of the tower."], "Twilight Eternity": ["Zhdana comes to players shaken up by strange dreams pulling her toward the Twilight Tree, haunted by a witch's words and the feeling that ancient magic is taking over her. Hoping for answers, she asks players to go with her to see the twilight fairies.", "Players teleport there, get past the fairy guards, and climb up inside the tree to meet the Twilight Forest Queen. She agrees to help Zhdana, but only if players retrieve a stolen artifact from a giant mushroom that is trying to turn the whole forest into fungi. On the way, players travel through a glowing mushroom forest, calming down the local creatures and answering riddles from a puzzle-loving dragon. When players finally confront the giant mushroom, they realize it doesn't even know how to use the artifact: it just stole it because it was tired of living in the tree's shadow. Players talk it into giving the artifact back, and returning it impresses the queen so much that she gladly helps Zhdana."], "Celestial Abode": ["Sent on an expedition by Carlos, players team up with his friends Yuki and Aoki to find a legendary Air Temple. Starting in a quiet village where they restore local workshops and teahouses, their journey leads up a sakura-covered mountain slope and through a dense bamboo forest, proving their peaceful intentions to a shape-shifting Kitsune and elusive Kodama forest spirits along the way. After passing a temple of floating, meditating monks and learning to drift through the Valley of Mists with the help of the smoke spirit Enenra, players finally reach the Temple of the Wind, appeasing the furious wind god Fujin with the mist-drifting skill they learned in the Valley of Mists to earn safe passage home."], "Troll Troubles": ["Arriving at a Viking settlement, players reunite with old friends Johann and Mia, only to discover that trade caravans have halted because a key bridge was destroyed and its troll builder refuses to fix it until his missing wife is found. Venturing into the ancient woods to track her down, they encounter a stone golem, solve rune riddles, and follow clues to a hidden grotto containing a sunken Viking drakkar filled with legendary treasure. After crafting an enchanted key to unlock the ship's treasure chest, players use the artifact inside to free the troll's wife from a magical trap, reuniting the couple so they can rebuild the bridge and restore the settlement's trade route."], "In pursuit of the Golden Egg": ["Arriving in a festive town, players witness a cruel baronet cut funding for the local orphanage, leaving a girl named Raven desperate to win the annual Golden Egg Hunt to save her home, despite the baronet's lackeys rigging the contest for years. Teaming up with Raven's bashful old friend Brynn and a cheerful monk named Merin, players navigate the town's streets, bell tower, old mill, and surrounding woods while dodging fake clues planted by the baronet's men. After a mysterious encounter with a grazing sheep in the forest points players back to where their journey began, they solve a final set of riddles in the town square to uncover the Golden Egg hidden inside a local hero's statue, securing the prize and saving the orphanage just in time for Easter."], "Love of the Last Century": ["While preparing for Valentine's Day, a librarian named Marta discovers an old, anonymous love letter tucked inside a book and teams up with a shy, sincere newcomer to identify its authors. As they search for clues across town and grow closer, their investigation leads them to a carved bench in an old park, where a second letter reveals the romance actually belonged to Marta's own grandparents. Inspired by this timeless love story, the two confess their feelings to each other amid the glowing lanterns and fireworks of the town's celebration."], "Star Chase": ["Arriving at a snowed-in camp, players rescue a buried dwarf guide named Borek and team up with a young researcher, Yvaine, and a hunter, Haldr, to track a legendary creature, the Dusk Keeper. Navigating through ruined forests, broken bridges, and snow-covered mountain passes, the group frequently bickers over whether to study or capture their target before witnessing a meteorite crash on the summit. Although Haldr initially intends to catch the mysterious creature in one of his traps, seeing the Dusk Keeper up close changes his mind, prompting him to team up with Yvaine, dismantle the traps, and protect it from wild beasts as they help it find safety."], "Special Beer": ["During their annual trip to Oktoberfest, Johanna's friend Max mysteriously vanishes after drinking inside a strange, dimly lit beer tent called Höllenbräu. Teaming up with a local named Felix, who lost a friend the exact same way, Johanna investigates an abandoned archive and uncovers the legend of Franz Grimmer, a long-dead brewer whose tavern burned down with all its patrons inside. After drinking the cursed brew amid the ruins of the old tavern in the woods, they are transported into the fiery past. There, they extinguish the flames and give Grimmer's spirit the recognition he craved for his craft, freeing all the trapped victims and returning everyone safely to the festival."], "A Gift or a Curse": ["Zhdana, who has a deep bond with nature, faces trouble when a cursed forest spirit begins haunting the woods near her village. She discovers the creature was once a man cursed by the witch who felled the sacred oak that housed the forest's protective soul. Performing a cleansing ritual, Zhdana breaks the curse and restores his humanity; he then willingly takes on the role of the forest's guardian, and soon after, the two fall in love and become engaged."], "Northern Settlement": ["Designed specifically for newcomers, this lightweight update keeps the story straightforward and relaxed, focusing instead on an engaging, reward-rich experience to help new players get started. Sent north by Helga to scout supplies and meet the players' neighbours in the mountain Viking village of Varnfjord, players restore a local kitchen, tavern, and workshop to prepare for a trek through a snowy forest in search of the legendary Eye of Odin. At a crystal-blue lake, the trickster god Loki appears and offers a choice between Odin's perilous power or a cache of riches, letting players claim the treasure to bring home plenty of helpful resources."], "Blood Moon": ["Helga sends players to check in on her pen pal, Mina, at a massive castle where all kinds of monsters have gathered for Halloween. Once players get there, they find out Mina, a vampire, is secretly in love with a werewolf named David. Since their families are bitter rivals and Mina's parents are trying to marry her off to another vampire, the two decide to confess their feelings and run away to an abandoned cabin in the woods. In the end, Mina's gargoyle spills the secret to their parents. Realizing their kids' happiness matters more than an old feud, both families drop their pride, and Mina and David come back to celebrate Halloween with everyone."], "Temple of the Green Sun": ["After receiving a mysterious distress letter with only coordinates and a compass, players travel to a dense jungle where Carlos tells them that Emilia and her father vanished overnight. Tracking their clues deeper into the wild, players befriend a local tribe led by Maul, team up with a cute wallaby, and solve puzzles inside an ancient forgotten temple. Inside, players find Emilia and her father being worshipped as deities, only to learn that Maul orchestrated the kidnapping so he could practice his language skills and eventually marry her, leading to an apology and a peaceful compromise."], "Gods’ Problems": ["After a vision that Heimdall is in trouble, players travel to Asgard and discover that someone has stolen his Gjallarhorn, preventing him from sounding the warning for Ragnarok or traveling between realms. To reach Helheim, where the horn is hidden, players must first prove themselves to Odin by building a tavern in Valhalla to help the warriors prepare for battle, earning the right to borrow his eight-legged horse, Sleipnir. Upon reaching the bleak realm of Helheim, players trade Asgardian food to Hel in exchange for the horn, and upon returning it to Heimdall, they uncover that Loki was the culprit behind the theft all along."], "Under the Sea": ["Consuming seaweed from a message in a bottle transports players to an underwater realm, where they meet Wilford, a botanist and one of the aquants, the underwater people, whose ancestor Irving predicted the sinking of Atlantis, a catastrophe that mutated their breathing seaweed and left it flawed. Helping Wilford clean Irving's lab leads to creating Bima, an air-producing creature, while teaming up with Lincoln restores his family's restaurant and mends ties between Wilford and the other aquants who have all been hearing the same strange voices at night. Next, players help water-mage librarian Ayla clear stone-book shelves to uncover an ancient archive text hinting at an awakening entity and a summoning ritual. Performing the ritual in a secluded spot summons a weakened sea giant, now small and frail, who apologizes for his hostile thoughts, the very voices the aquants had been hearing at night, which only true sea dwellers could hear, and accepts the aquants as kin."]};
   var dlg = document.getElementById('modal');
   var lastOpener = null;
   function mk(tag, cls, text) {
@@ -1523,9 +1746,13 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     while (n.firstChild) n.removeChild(n.firstChild);
     return n;
   }
-  function openProject(i, opener, list) {
+  var curI = 0, curList = null, curNav = false;
+  function openProject(i, opener, list, nav) {
     var d = (list || PROJECTS)[i];
     lastOpener = opener;
+    curI = i; curList = list || PROJECTS; curNav = !!nav;
+    document.getElementById('m-navrow').hidden = !curNav;
+    if (curNav) document.getElementById('m-count').textContent = 'Project ' + (i + 1) + ' out of ' + curList.length;
     document.getElementById('m-title').textContent = d.title;
     var th = d.theme, yr = d.year;
     ARCHIVE_ROWS.forEach(function (r) { if (r[2] === d.title) { th = th || r[0]; yr = yr || r[1]; } });
@@ -1579,9 +1806,22 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
       blocks.appendChild(mk('p', 'm-intro m-story', t));
     });
     root.classList.add('modal-open');
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     dlg.scrollTop = 0;
   }
+  function stepProject(d) {
+    if (!curNav) return;
+    var n = curList.length, j = (curI + d + n) % n;
+    var tiles = document.querySelectorAll('.tile');
+    openProject(j, tiles[j] || lastOpener, curList, true);
+  }
+  document.getElementById('m-prev').addEventListener('click', function () { stepProject(-1); });
+  document.getElementById('m-next').addEventListener('click', function () { stepProject(1); });
+  dlg.addEventListener('keydown', function (e) {
+    if (!curNav || (typeof zdlg !== 'undefined' && zdlg && zdlg.open)) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepProject(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepProject(1); }
+  });
 
   var YT_LINKS = {
     'Ghost Hunt': 'https://youtu.be/AUgQRT6IZ6I',
@@ -1595,7 +1835,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     'A Gift or a Curse': 'https://youtu.be/juCAY09Jd_0',
     'Blood Moon': 'https://youtu.be/9vEW-h839Fk',
     'Temple of the Green Sun': 'https://youtu.be/I6unfjWqG4A',
-    'Gods Problems': 'https://youtu.be/8QzEfSy2HI8',
+    'Gods’ Problems': 'https://youtu.be/8QzEfSy2HI8',
     'Under the Sea': 'https://youtu.be/DHZDQeboqb4'
   };
   var ZOOM = {
@@ -1611,7 +1851,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     'Star Chase': ['z/star-chase-1.webp'],
     'In pursuit of the Golden Egg': ['z/golden-egg-1.webp'],
     'A Gift or a Curse': ['z/a-gift-or-a-curse-1.webp'],
-    'Gods Problems': ['z/gods-problems-1.webp'],
+    'Gods’ Problems': ['z/gods-problems-1.webp'],
     'Love of the Last Century': ['z/love-of-the-last-century-1.webp'],
     'Northern Settlement': ['z/northern-settlement.webp']
   };
@@ -1693,7 +1933,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   dlg.addEventListener('close', function () {
     clear('m-vid');
     root.classList.remove('modal-open');
-    if (lastOpener) lastOpener.focus();
+    if (lastOpener) lastOpener.focus({ preventScroll: true });
   });
   document.getElementById('m-close').addEventListener('click', closeModal);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeModal(); });
@@ -1702,7 +1942,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   var MONO = { 'Unity': 'U', 'Unreal Engine': 'UE', 'C#': 'C#', 'Miro': 'Mi', 'Sheets': 'Sh', 'Figma': 'Fg', 'Blockout': 'Bk', 'Godot': 'Gd', 'Ink': 'Ink', 'Notion': 'N', 'Google Sheets': 'Sh', 'Jira': 'Ji', 'Adobe Animate': 'An', 'Git': 'Git' };
   /* The 15 Farland content updates, newest first: [theme, year, name] */
   var ARCHIVE_ROWS = [
-    ['Scandinavian Theme', '2027', 'Cold Invitation'],
+    ['Scandinavian Theme', '2027 · In development', 'Cold Invitation'],
     ['Halloween Theme', '2026', 'Ghost Hunt'],
     ['Magic Forest Theme', '2026', 'Twilight Eternity'],
     ['Japanese Theme', '2026', 'Celestial Abode'],
@@ -1715,7 +1955,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     ['Viking Theme', '2025', 'Northern Settlement'],
     ['Halloween Theme', '2024', 'Blood Moon'],
     ['Jungle Theme', '2024', 'Temple of the Green Sun'],
-    ['Scandinavian Theme', '2024', 'Gods Problems'],
+    ['Scandinavian Theme', '2024', 'Gods’ Problems'],
     ['Underwater Theme', '2023', 'Under the Sea']
   ];
   var ARCHIVE_IMG = ['cold-invitation', 'ghost-hunt', 'twilight-eternity', 'celestial-abode', 'troll-troubles', 'golden-egg', 'love-of-the-last-century', 'star-chase', 'special-beer', 'a-gift-or-a-curse', 'northern-settlement', 'blood-moon', 'temple-of-the-green-sun', 'gods-problems', 'under-the-sea'];
@@ -1748,7 +1988,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     d.img = 'img/' + ARCHIVE_IMG[n] + '.jpg';
     if (ARCHIVE_VIDEO[name] && !d.video) d.video = ARCHIVE_VIDEO[name];
     if (d.video) d.poster = d.img;
-    d.sub = theme + ' · A content update for Farland, a F2P Farm and City Builder';
+    d.sub = theme + ' · A content update for Farland, an F2P Farm and City Builder';
     return d;
   });
   ARCHIVE_ROWS.forEach(function (r, n) { if (!ZOOM[r[2]]) ZOOM[r[2]] = ['zoom/' + ARCHIVE_IMG[n] + '.jpg']; });
@@ -1798,9 +2038,9 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
     foot.appendChild(mk('span', 'ctx', d.year));
     foot.appendChild(mk('span', 'tag', d.theme));
     tile.appendChild(foot);
-    tile.addEventListener('click', function () { openProject(i, tile, ARCHIVE); });
+    tile.addEventListener('click', function () { openProject(i, tile, ARCHIVE, true); });
     tile.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(i, tile, ARCHIVE); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(i, tile, ARCHIVE, true); }
     });
     parent.appendChild(tile);
   }
@@ -1884,6 +2124,209 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   window.addEventListener('hashchange', route);
   route();
 
+
+  /* scrollbar width, measured while the page can still scroll, so opening a pop-up never shifts the layout */
+  function measureSbw() { if (!root.classList.contains('modal-open')) root.style.setProperty('--sbw', Math.max(0, window.innerWidth - root.clientWidth) + 'px'); }
+  measureSbw(); window.addEventListener('resize', measureSbw); window.addEventListener('load', measureSbw);
+
+  /* ---------- Process step pop-ups ---------- */
+  (function () {
+    var COL = ['var(--pc1)', 'var(--pc5)', 'var(--pc2)', 'var(--pc3)', 'var(--pc4)', 'var(--pc6)', 'var(--pc1)'];
+    var BLOCKS = [
+      { t: 'Meet main characters', q: '1 quest', p: 'a new area starts with a person, not a task list.',
+        r: [['Logic', 'Player reaches the new area and finds a character. Finishing the first quest unlocks their introduction.'], ['Player gets', 'A face for the area and a reason to care about it.'], ['Dialogue', 'The character introduces themselves and their role.'], ['Reward', 'Small, mostly main resources. It is an easy quest and the goal is to start the flow.']],
+        x: [['Dialogue example', '“I know who you are, strangers. The tree’s magic barrier did not let you into my crown for nothing. I think I know what you are searching for, but let me hear it from your own lips.”']] },
+      { t: 'Explore and cultivate', q: 'up to 2 quests', p: 'let players touch the land before asking for anything big.',
+        r: [['Logic', 'Look around, clear plots, plant new crops, inspect new trees.'], ['Player gets', 'Knowledge of the area’s new plants and resources.'], ['Dialogue', 'New characters comment on the plants or thank the player.'], ['Reward', 'Mostly main resources, with a taste of update resources from the new plants.']] },
+      { t: 'Speed-up reminder', q: 'up to 2 quests', p: 're-teach a core mechanic inside the story.',
+        r: [['Logic', 'A short task that makes the player use speed-ups on crops and trees.'], ['Player gets', 'A reminder that speed-ups exist and when they help.'], ['Reward', 'Main resources. This quest supports a mechanic rather than the theme.']] },
+      { t: 'Restore production', q: 'up to 5 quests', p: 'players rebuild the economy of the area themselves.',
+        r: [['Logic', 'Repair local buildings such as the bakery or alchemy lab, one quest per building.'], ['Player gets', 'New production chains and a sense of progress.'], ['Dialogue', 'Before: a character asks for help. After: they are surprised the building works again.'], ['Reward', 'A mix of main and update resources. Repairs are harder, so the reward grows.']],
+        x: [['Dialogue example', '“Wow! This is a real altar of transmutations! I read about it in books!”']] },
+      { t: 'Produce and deliver', q: 'up to 5 child quests of block 4', p: 'every restored building gets used straight away.',
+        r: [['Logic', 'Each quest is a child of a block 4 repair. Players produce goods from the fixed building.'], ['Player gets', 'Resources to hand over, either on a character’s request or voluntarily.'], ['Dialogue', 'Characters ask for the goods or thank the player for them.'], ['Reward', 'A mix of main and update resources, matched to the cost of the goods produced.']] },
+      { t: 'Seasonal story objects', q: 'up to 10 quests', p: 'the theme of the update gets its own gameplay.',
+        r: [['Logic', 'Quests about objects tied to the area and the update’s story. The number, up to 10, depends on how many such objects there are. Usually combined with blocks 2 and 5, so the quests use different actions and feel more interactive.'], ['Player gets', 'The flavour of the event and a reason for each task.'], ['Dialogue', 'Characters react to the objects players will need to interact with, or have already interacted with.'], ['Reward', 'Mostly update resources. These quests carry the theme and the revenue goal of the update.']],
+        x: [['Example (Halloween)', 'carve pumpkins, repair lanterns.'], ['Action examples', 'get grass, bring star particles to the dragon, produce essential elixirs.'], ['Dialogue example', '“Look, over there, fairies have appeared. Maybe we should talk to them?”']] },
+      { t: 'Travel onward', q: 'up to 2 quests', p: 'finish a zone by pointing at the next one.',
+        r: [['Logic', 'Send players to another location in the new area.'], ['Player gets', 'New characters, production buildings, resources and activities.'], ['Result', 'Hands the player over to block 1 of the next cycle.'], ['Reward', 'Leans toward update resources, as a payoff for finishing the zone.']] }
+    ];
+    var PRINC = [
+      ['Teach, then build, then reward', 'Early blocks introduce people and mechanics. Middle blocks grow the economy. Late blocks pay off the theme.'],
+      ['Story gives every task a reason', 'No quest is a bare fetch. A character asks, reacts or thanks, using cast created for that update.'],
+      ['Parent and child quests', 'Repairs in block 4 unlock production in block 5, so each new building has immediate use.'],
+      ['Reward follows difficulty and revenue', 'Easy quests pay main resources. Harder or revenue-driven quests pay update resources.']
+    ];
+    function block(b, i) {
+      var h = '<div class="q-block" style="--c:' + COL[i] + '"><span class="q-n">' + (i + 1) + '</span><div class="q-top"><h4>' + b.t + '</h4><span class="q-count">' + b.q + '</span></div><p class="q-princ">Principle: ' + b.p + '</p><dl class="q-rows">';
+      b.r.forEach(function (r) { h += '<div class="q-row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; });
+      h += '</dl>';
+      (b.x || []).forEach(function (x) { h += '<div class="q-ex"><b>' + x[0] + ':</b> ' + x[1] + '</div>'; });
+      return h + '</div>';
+    }
+    function quests() {
+      var h = '<p class="p-text">Every update follows the same arc. Each block has one job, so players always know what the game is asking of them and why.</p><div class="q-flow"><span class="q-line"></span>';
+      BLOCKS.forEach(function (b, i) { h += block(b, i); });
+      h += '<div class="q-block is-loop" style="--c:var(--pc3)"><span class="q-n">↻</span><div class="q-top"><h4>Block 8: repeat the cycle</h4><span class="q-count">blocks 1 to 7, up to 10 areas</span></div><p class="q-princ">Blocks 1 to 7 repeat up to 10 times. The count depends on the map size, update scope and story length, so a small event might repeat the logic twice and a big one ten times.</p><ul class="q-chips">';
+      for (var a = 1; a <= 10; a++) h += '<li' + (a <= 5 ? ' class="on"' : '') + '>Area ' + a + '</li>';
+      h += '</ul></div>';
+      h += '<div class="q-block" style="--c:var(--pc2)"><span class="q-n">★</span><div class="q-top"><h4>Finale</h4><span class="q-count">1 quest</span></div><p class="q-princ">Principle: end on thanks, not on a task.</p><dl class="q-rows"><div class="q-row"><dt>Logic</dt><dd>After the last pass the update closes with a final quest.</dd></div><div class="q-row"><dt>Player gets</dt><dd>The final reward for the whole adventure.</dd></div><div class="q-row"><dt>Dialogue</dt><dd>The characters thank the players for the great adventure.</dd></div></dl></div></div>';
+      h += '<h3 class="m-h">Design principles behind it</h3><div class="q-pr">';
+      PRINC.forEach(function (p) { h += '<div><h4>' + p[0] + '</h4><p>' + p[1] + '</p></div>'; });
+      return h + '</div>';
+    }
+
+    var AR = '<span class="f-arrow" aria-hidden="true">→</span>';
+    function H(t) { return '<p class="f-h">' + t + '</p>'; }
+    function B(t, p, cls) { return '<div class="f-box' + (cls ? ' ' + cls : '') + '"><h5>' + t + '</h5>' + (p ? '<p>' + p + '</p>' : '') + '</div>'; }
+    function FLOW(arr) { return '<div class="f-flow">' + arr.join(AR) + '</div>'; }
+    function GRID(arr) { return '<div class="f-grid">' + arr.join('') + '</div>'; }
+    function DECIDE(q, yes, no) { return '<div class="f-decide"><div class="f-q">' + q + '</div><div class="f-lbl y">' + TAG('Yes', 'ok') + '</div><div class="f-out y">' + yes + '</div><div class="f-lbl n">' + TAG('No', 'no') + '</div><div class="f-out n">' + no + '</div></div>'; }
+    function BRANCH(a, b) { return '<div class="f-branch"><div>' + a + '</div><div>' + b + '</div></div>'; }
+    function TAG(t, c) { return '<span class="f-tag' + (c ? ' ' + c : '') + '">' + t + '</span>'; }
+    function TABLE(head, rows) {
+      var h = '<div class="f-tw"><table class="f-table"><thead><tr>';
+      head.forEach(function (x) { h += '<th>' + x + '</th>'; });
+      h += '</tr></thead><tbody>';
+      rows.forEach(function (r) { h += '<tr>'; r.forEach(function (c) { h += '<td>' + c + '</td>'; }); h += '</tr>'; });
+      return h + '</tbody></table></div>';
+    }
+    function CHIPS(arr) { return '<ul class="f-chips">' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+    function NOTE(lead, t) { return '<div class="f-note"><span><b>' + lead + '</b> ' + t + '</span></div>'; }
+    function paras(arr) { var h = ''; arr.forEach(function (t) { h += '<p class="p-text">' + t + '</p>'; }); return h; }
+    function simple(text, list) {
+      var h = '<p class="p-text">' + text + '</p>';
+      if (list && list.length) { h += '<ul class="p-list">'; list.forEach(function (l) { h += '<li>' + l + '</li>'; }); h += '</ul>'; }
+      return h;
+    }
+    var STEPS = [
+      { t: 'Story Setup', b: function () {
+        return paras(['Every update starts with its own story. This is how I get from the release calendar to a finished concept.']) +
+          H('1. Choose the theme') +
+          DECIDE(B('Release window', 'Does a major holiday fall near the release?', 'is-key'),
+                 B('Holiday theme', 'Themes are mainly dictated by upcoming major holidays: Valentine\u2019s Day, Halloween, Easter or Christmas.', 'is-ok'),
+                 B('My own choice', 'Usually matches the current real-world season and what players like. Recent examples: Japanese and fairy updates, both player favourites.', 'is-no')) +
+          NOTE('Rated 2+.', 'Content is kid-friendly by default. Even Halloween stays lighthearted and ends peacefully.') +
+          H('2. Map out the story once the theme is locked') +
+          GRID([B('Narrative setting', 'Where and in what world the story happens'), B('Player journey', 'The path players follow through the story'), B('Core activities', 'What players actually do along the way')]) +
+          H('Where the ideas come from') +
+          CHIPS(['Other games', 'Movies', 'Books', 'Pinterest']);
+      } },
+      { t: 'Art Documentation', b: function () {
+        return paras(['In the early stages I define all the visual requirements of the story, then write a comprehensive brief for the artists.']) +
+          H('How it flows') +
+          FLOW([B('Story', 'Objects, resources and map needs come from the story'), B('Visual requirements', 'Everything that has to be drawn'), B('Brief with references', 'Written down in detail for the artists', 'is-key')]) +
+          H('What a brief covers') +
+          TABLE(['Area', 'Level of detail'], [
+            ['Characters', 'Down to details such as a new character\u2019s eye colour'],
+            ['Map', 'The overall layout, down to the specific shapes of the mountains on a new map'],
+            ['Objects and resources', 'Every specific object and resource the story needs']]) +
+          H('Where the references come from') +
+          CHIPS(['Generated with AI', 'Pinterest', 'Other platforms']);
+      } },
+      { t: 'Economy Design', b: function () {
+        return paras(['The in-game economy runs on maths, but it also has to make sense inside the story.']) +
+          H('How a decision is made') +
+          FLOW([B('Formulas and past KPIs', 'Mathematical formulas plus past KPI analyses'), B('Surpluses and deficits', 'Which resources pile up and which run short', 'is-key'), B('Thematic logic check', 'The fix has to fit the world of the game')]) +
+          H('Example: too many stones') +
+          TABLE(['Step', 'What I do', 'Verdict'], [
+            ['The problem', 'KPI data shows we need a sink to drain excess stones from players\u2019 inventories', ''],
+            ['Rejected fix', 'Use stones as an ingredient in a soup recipe', '<span class="no">\u2717 Illogical</span>'],
+            ['Chosen fix', 'Introduce craftable building materials, like hammers, that require stones', '<span class="ok">\u2713 Fits the theme</span>']]);
+      } },
+      { t: 'Dialogues and Quests', b: quests },
+      { t: 'Level Design', b: function () {
+        return paras(['Level design depends heavily on what the update plans to put on the map.']) +
+          H('What shapes the level') +
+          GRID([B('Locations', 'How many places the update has'), B('Custom assets', 'New art made for the update'), B('Production buildings', 'Buildings players use to produce goods'), B('Natural obstacles', 'Trees, grass or ice spikes')]) +
+          H('Two ways to treat an activity zone') +
+          TABLE(['Zone style', 'Look', 'Effect on players'], [
+            ['Dense foliage', 'Area packed with trees, grass and other obstacles', 'Players spend energy clearing the space'],
+            ['Clean and polished', 'A tidy look right from the start', 'Nothing to clear, the zone is ready to use']]);
+      } },
+      { t: 'Database Configuration', b: function () {
+        return paras(['A large part of my technical implementation happens in Navicat.']) +
+          NOTE('Why Navicat:', 'it is significantly faster than our in-house editor.') +
+          H('What I configure there') +
+          TABLE(['Area', 'What I set up'], [
+            ['Objects', 'Spawn and despawn timers'],
+            ['Quests', 'Quest chains and reward structures'],
+            ['Parameters', 'Object parameters, such as the resource inputs and production timers that specific buildings need']]) +
+          H('Example: a box of wood on quest 7') +
+          FLOW([B('Quest 7 of the update', 'Players reach this point of the story'), B('Database variable', 'Set to spawn the object at this point', 'is-key'), B('Box of wood appears', 'On the map, at exact coordinates')]);
+      } },
+      { t: 'Playtest and Tune', b: function () {
+        return paras(['My playtesting process is fairly linear.']) +
+          FLOW([B('Play the whole build', 'From start to finish', 'is-key'), B('Check it works', 'Catch bugs and verify that all mechanics work as intended'), B('Team feedback', 'I gather feedback from the rest of the team')]) +
+          H('What happens with each issue') +
+          BRANCH(TAG('Quick fix', 'ok') + B('Fixed immediately', 'Implemented right away, before release', 'is-ok'),
+                 TAG('Complex issue', 'no') + B('Logged', 'Written down and resolved in the next update', 'is-no')) +
+          H('What I tune, based on feedback and math') +
+          CHIPS(['Economy', 'Level design', 'Quest sequence']);
+      } },
+      { t: 'Production & Release', b: function () {
+        return paras(['The release phase is straightforward. The waiting time is used to start the next cycle.']) +
+          FLOW([B('Update goes live', 'Released to players', 'is-key'), B('Prepare to monitor', 'Getting ready to watch player reactions'), B('Brainstorm the next update', 'I typically begin on the concept while waiting')]) +
+          NOTE('Next:', 'the brainstorm becomes the Story setup of the following update, so the cycle starts again.');
+      } },
+      { t: 'Live-Ops Analytics and Monitoring', b: function () {
+        return paras(['After release I combine qualitative and quantitative feedback to refine the game for future updates.']) +
+          '<div class="f-pair"><div class="f-lane">' + H('Qualitative') + FLOW([B('Player comments', 'I monitor them actively'), B('Difficulty curve', 'Is the pacing too punishing or too easy?', 'is-key')]) + '</div>' +
+          '<div class="f-lane">' + H('Quantitative') + FLOW([B('Power BI', 'Intensive data analysis of the economy'), B('Economy metrics', 'For example, inflation of a soft currency', 'is-key')]) + '</div></div>' +
+          H('Example: inflation of a soft currency') +
+          FLOW([B('Metrics show inflation', 'Too many coins in the economy'), B('Targeted coin sinks', 'Designed in the next update', 'is-key'), B('Dragon-themed building', 'Accepts coins as payment'), B('Mystery box', 'Randomised new-update resources of equivalent coin value')]) +
+          NOTE('Then:', 'the findings shape the next update and the cycle repeats.');
+      } }
+    ];
+    /* Bend that joins step 5 to step 6, measured from the real icon positions so it never drifts. */
+    (function () {
+      var flow = document.querySelector('.pr-flow');
+      if (!flow) return;
+      var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+      svg.setAttribute('class', 'pr-bend'); svg.setAttribute('aria-hidden', 'true'); svg.appendChild(path); flow.appendChild(svg);
+      function draw() {
+        var steps = flow.querySelectorAll('.pr-step');
+        if (steps.length < 6 || getComputedStyle(svg).display === 'none') return;
+        var f = flow.getBoundingClientRect(), a = steps[4].querySelector('.pr-ico').getBoundingClientRect(), b = steps[5].querySelector('.pr-ico').getBoundingClientRect(), li = steps[4].getBoundingClientRect();
+        var y1 = a.top + a.height / 2 - f.top + 1, y2 = b.top + b.height / 2 - f.top + 1;
+        var x1 = a.right - f.left + 10, x2 = b.right - f.left + 10, xr = li.right - f.left - 8, r = Math.min(28, (y2 - y1) / 2);
+        path.setAttribute('d', 'M' + x1 + ' ' + y1 + ' H' + (xr - r) + ' A' + r + ' ' + r + ' 0 0 1 ' + xr + ' ' + (y1 + r) + ' V' + (y2 - r) + ' A' + r + ' ' + r + ' 0 0 1 ' + (xr - r) + ' ' + y2 + ' H' + x2);
+      }
+      draw();
+      if (window.ResizeObserver) new ResizeObserver(draw).observe(flow); else window.addEventListener('resize', draw);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+      window.addEventListener('load', draw);
+    })();
+    var dlg = document.getElementById('proc'), opener = null;
+    var cur = 0, N = STEPS.length;
+    function open(i, el) {
+      cur = i;
+      opener = el || document.querySelectorAll('.pr-step')[i];
+      document.getElementById('p-title').textContent = STEPS[i].t;
+      document.getElementById('p-sub').textContent = 'Stage ' + (i + 1) + ' of ' + N;
+      var pb = document.getElementById('p-body'); pb.style.setProperty('--c', 'var(--pc' + [1, 2, 3, 4, 5, 6, 1, 2, 3][i] + ')'); pb.innerHTML = STEPS[i].b();
+      root.classList.add('modal-open');
+      if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+      dlg.scrollTop = 0;
+    }
+    function step(d) { open((cur + d + N) % N); }
+    document.getElementById('p-prev').addEventListener('click', function () { step(-1); });
+    document.getElementById('p-next').addEventListener('click', function () { step(1); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+    function close() { if (dlg.close) dlg.close(); else { dlg.removeAttribute('open'); root.classList.remove('modal-open'); } }
+    document.querySelectorAll('.pr-step').forEach(function (el, i) {
+      el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');
+      el.addEventListener('click', function () { open(i, el); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i, el); } });
+    });
+    dlg.addEventListener('close', function () { root.classList.remove('modal-open'); if (opener) opener.focus({ preventScroll: true }); });
+    document.getElementById('p-close').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  })();
+
   /* ---------- CV window ---------- */
   var cvDlg = document.getElementById('cv');
   var cvOpener = null;
@@ -1900,7 +2343,7 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   }
   cvDlg.addEventListener('close', function () {
     root.classList.remove('modal-open');
-    if (cvOpener) cvOpener.focus();
+    if (cvOpener) cvOpener.focus({ preventScroll: true });
   });
   document.getElementById('cv-close').addEventListener('click', closeCv);
   cvDlg.addEventListener('click', function (e) { if (e.target === cvDlg) closeCv(); });
@@ -1908,21 +2351,24 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   /* ---------- CV download (original PDF, byte for byte) ---------- */
   var dlBtn = document.getElementById('cv-dl');
   var dlMsg = document.getElementById('cv-dl-msg');
+  var dlApi = null;
+  function saveCv(msgEl) {
+    var bin = atob(document.getElementById('cv-pdf').textContent.trim());
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    msgEl.textContent = '';
+    dlApi.save({ filename: 'CV_Anastasiia_Minenko.pdf', data: new Blob([bytes], { type: 'application/pdf' }) }).then(function () {
+      msgEl.textContent = 'Saved.';
+    }, function (err) {
+      msgEl.textContent = err && err.code === 'declined' ? 'Download cancelled.' : 'Download is not available here.';
+    });
+  }
   if (window.claude && window.claude.use) {
     window.claude.use('downloads').then(function (dl) {
       if (!dl) return;
+      dlApi = dl;
       dlBtn.hidden = false;
-      dlBtn.addEventListener('click', function () {
-        var bin = atob(document.getElementById('cv-pdf').textContent.trim());
-        var bytes = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        dlMsg.textContent = '';
-        dl.save({ filename: 'CV_Anastasiia_Minenko.pdf', data: new Blob([bytes], { type: 'application/pdf' }) }).then(function () {
-          dlMsg.textContent = 'Saved.';
-        }, function (err) {
-          dlMsg.textContent = err && err.code === 'declined' ? 'Download cancelled.' : 'Download is not available here.';
-        });
-      });
+      dlBtn.addEventListener('click', function () { saveCv(dlMsg); });
     }, function () {});
   }
 
@@ -1950,5 +2396,6 @@ footer { padding-block: 2rem 3rem; font-family: var(--f-mono); font-size: 0.76re
   });
 })();
 </script>
+
 
 </body></html>
