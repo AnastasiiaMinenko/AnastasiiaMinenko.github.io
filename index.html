@@ -839,7 +839,7 @@ html.modal-open .season-panel { display: none; }
   <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
   <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.7.7 0 0 0 1.07.6l9-5.8a.7.7 0 0 0 0-1.2l-9-5.8A.7.7 0 0 0 4 2.2z"/></svg>
 </button>
-<!---BUTTON TEST <div class="season-panel" id="seasonPanel" role="group" aria-label="Choose season"><b>Season</b><button type="button" data-season-set="auto" aria-pressed="true">Auto</button><button type="button" data-season-set="winter" aria-pressed="false">Winter</button><button type="button" data-season-set="spring" aria-pressed="false">Spring</button><button type="button" data-season-set="summer" aria-pressed="false">Summer</button><button type="button" data-season-set="autumn" aria-pressed="false">Autumn</button></div>-->
+<div class="season-panel" id="seasonPanel" role="group" aria-label="Choose season"><b>Season</b><button type="button" data-season-set="auto" aria-pressed="true">Auto</button><button type="button" data-season-set="winter" aria-pressed="false">Winter</button><button type="button" data-season-set="spring" aria-pressed="false">Spring</button><button type="button" data-season-set="summer" aria-pressed="false">Summer</button><button type="button" data-season-set="autumn" aria-pressed="false">Autumn</button></div>
 
 <header class="top"><canvas id="hbg" aria-hidden="true"></canvas>
   <div class="wrap bar">
@@ -1204,6 +1204,7 @@ html.modal-open .season-panel { display: none; }
     var ns = Math.round(clamp(Math.round(W * H / 3200), 90, 450) * sf);
     while (flakes.length < nf) flakes.push(newFlake(false));
     if (flakes.length > nf) flakes.length = nf;
+    starGen++;
     while (stars.length < ns) stars.push(newStar());
     if (season !== 'winter') resetParts();
     if (stars.length > ns) stars.length = ns;
@@ -1212,7 +1213,7 @@ html.modal-open .season-panel { display: none; }
     dpr = lite() ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
     var bud = lite() ? 0.9e6 : 1.5e6;   /* render budget in pixels: big screens get a softly upscaled sky */
     dpr = Math.min(dpr, Math.sqrt(bud / Math.max(1, window.innerWidth * window.innerHeight)));
-    CLOUDS = null; needDraw = true;
+    needDraw = true;
     W = window.innerWidth;
     H = window.innerHeight;
     cv.width = Math.round(W * dpr);
@@ -1236,7 +1237,7 @@ html.modal-open .season-panel { display: none; }
     spring: { stops: [[0, '#f4c3d6'], [0.5, '#d9dff2'], [1, '#e6f1fa']] },
     summer: { stops: [[0, '#3f90e6'], [0.3, '#6db6f3'], [0.62, '#a6d5f8'], [0.84, '#d4ecf0'], [1, '#b9e0a8'] ] }
   };
-  function dayBg(s) {
+  function dayBg(s, noClouds) {
     var g = ctx.createLinearGradient(0, 0, 0, H);
     DAY[s].stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
     ctx.fillStyle = g;
@@ -1251,7 +1252,7 @@ html.modal-open .season-panel { display: none; }
     } else if (s === 'spring') {
       glow(W * 0.8 + Math.sin(t * 0.07) * W * 0.03, H * 0.12, big * 0.55, '255,236,244', 0.6);
       glow(W * 0.15 + Math.cos(t * 0.05) * W * 0.04, H * 0.5, big * 0.5, '170,205,245', 0.35);
-    } else {
+    } else if (!noClouds) {
       clouds();
     }
   }
@@ -1267,46 +1268,48 @@ html.modal-open .season-panel { display: none; }
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     return (SPR[rgb] = c);
   }
-  var CLOUDS = null;
+  var CLOUDS = null, CREF = 1000;
   function buildClouds() {
     CLOUDS = [];
-    var G = [[0.14, 0.2], [0.5, 0.42], [0.84, 0.16], [0.34, 0.66]];   /* a few gathered groups */
-    for (var g = 0; g < G.length; g++) for (var i = 0; i < 2; i++) {
-      var cy = G[g][1] + (Math.random() - 0.5) * 0.08, s = 0.07 + Math.random() * 0.06, puffs = [];
-      var n = 9 + Math.floor(Math.random() * 5);
-      for (var j = 0; j < n; j++) puffs.push({ dx: (Math.random() * 2 - 1) * s * 0.8, dy: (Math.random() * 2 - 1) * s * 0.2, r: s * (0.32 + Math.random() * 0.4) });
-      CLOUDS.push({ x: G[g][0] + (Math.random() - 0.5) * 0.12, y: cy, s: s, v: 0.003 + g * 0.0005, puffs: puffs });
+    var P = [[0.14, 0.22], [0.58, 0.42], [0.86, 0.7]];   /* three big banks */
+    for (var i = 0; i < P.length; i++) {
+      var s = 0.1 + Math.random() * 0.07, puffs = [], n = 12 + Math.floor(Math.random() * 4);
+      for (var j = 0; j < n; j++) {
+        var u = (j + 0.5) / n * 2 - 1, h = 1 - u * u;     /* mound: tall in the middle, low at the sides */
+        puffs.push({ dx: u * s + (Math.random() - 0.5) * s * 0.2, dy: -h * s * 0.55 * (0.4 + Math.random() * 0.6) + (Math.random() - 0.5) * s * 0.12, r: s * (0.28 + 0.42 * h + Math.random() * 0.14) });
+      }
+      CLOUDS.push({ x: P[i][0] + (Math.random() - 0.5) * 0.1, y: P[i][1] + (Math.random() - 0.5) * 0.06, s: s, v: 0.0025 + Math.random() * 0.002, puffs: puffs });
     }
   }
-  /* Each cloud is painted once into its own small canvas, then just blitted every frame. */
-  function bakeCloud(c, big) {
-    var K = 0.6, i, p, r, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  /* Each bank is painted once, at a small size on purpose: stretching it up is what makes it so soft. Shade underneath, light on top. */
+  function bakeCloud(c) {
+    var K = 0.3, i, p, r, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (i = 0; i < c.puffs.length; i++) {
-      p = c.puffs[i]; r = p.r * big;
-      x0 = Math.min(x0, p.dx * big - r); x1 = Math.max(x1, p.dx * big + r);
-      y0 = Math.min(y0, p.dy * big - r * 1.1); y1 = Math.max(y1, p.dy * big + r);
+      p = c.puffs[i]; r = p.r * CREF;
+      x0 = Math.min(x0, p.dx * CREF - r * 1.2); x1 = Math.max(x1, p.dx * CREF + r * 1.2);
+      y0 = Math.min(y0, p.dy * CREF - r * 1.4); y1 = Math.max(y1, p.dy * CREF + r * 1.3);
     }
     c.ox = x0; c.oy = y0; c.cw = x1 - x0; c.ch = y1 - y0;
     var cv2 = document.createElement('canvas');
     cv2.width = Math.max(2, Math.ceil(c.cw * K)); cv2.height = Math.max(2, Math.ceil(c.ch * K));
     var g = cv2.getContext('2d');
     for (i = 0; i < c.puffs.length; i++) {
-      p = c.puffs[i]; r = p.r * big;
-      var x = (p.dx * big - x0) * K, y = (p.dy * big - y0) * K, rk = r * K;
-      g.globalAlpha = 0.18; g.drawImage(sprite('186,208,236'), x - rk, y - rk, rk * 2, rk * 2);
-      g.globalAlpha = 0.26; g.drawImage(sprite('255,255,255'), x - rk * 0.8, y - rk * 1.1, rk * 1.6, rk * 1.4);
+      p = c.puffs[i]; r = p.r * CREF;
+      var x = (p.dx * CREF - x0) * K, y = (p.dy * CREF - y0) * K, rk = r * K;
+      g.globalAlpha = 0.3; g.drawImage(sprite('170,195,232'), x - rk * 1.1, y - rk * 0.7, rk * 2.2, rk * 2.0);
+      g.globalAlpha = 0.42; g.drawImage(sprite('255,255,255'), x - rk * 0.95, y - rk * 1.2, rk * 1.9, rk * 1.8);
     }
     c.cv = cv2;
   }
   function clouds() {
     if (!CLOUDS) buildClouds();
-    var big = Math.max(W, H);
+    var big = Math.max(W, H), sc = big / CREF;
     for (var i = 0; i < CLOUDS.length; i++) {
       var c = CLOUDS[i];
-      if (!c.cv) bakeCloud(c, big);
+      if (!c.cv) bakeCloud(c);
       var span = W + c.s * big * 3;
       var px = ((c.x * span + t * c.v * W) % span) - c.s * big * 1.5;
-      ctx.drawImage(c.cv, px + c.ox, c.y * H + c.oy, c.cw, c.ch);
+      ctx.drawImage(c.cv, px + c.ox * sc, c.y * H + c.oy * sc, c.cw * sc, c.ch * sc);
     }
   }
   /* Soft sun beams fanning out from the top-right corner, each pulsing slowly. */
@@ -1343,39 +1346,65 @@ html.modal-open .season-panel { display: none; }
     glow(W * 0.7 + Math.cos(t * 0.05) * W * 0.05, H * 0.7, big * 0.45, '40,120,200', 0.15);
   }
 
+  /* Static background (gradient + slow glows) is painted into an off-screen canvas and only refreshed ~4 times a second
+     (summer: once), instead of being rebuilt every frame. Only used when no cross-fade is running. */
+  var bgC = document.createElement('canvas'), bgx = bgC.getContext('2d', { alpha: false }), bgKey = '';
+  function drawBgCached(night) {
+    var key = (night ? 'n' : season) + '|' + cv.width + 'x' + cv.height + '|' + (Math.floor(t * ((!night && season === 'summer') ? 8 : 4))) + '|' + starGen;
+    if (key !== bgKey) {
+      bgKey = key;
+      if (bgC.width !== cv.width || bgC.height !== cv.height) { bgC.width = cv.width; bgC.height = cv.height; }
+      var main = ctx; ctx = bgx;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (night) nightBg(); else dayBg(season, false);
+      ctx = main;
+    }
+    ctx.drawImage(bgC, 0, 0, W, H);
+  }
+
   var soft = (function () {
     var c = document.createElement('canvas');
-    c.width = c.height = 64;
+    c.width = c.height = 128;
     var g = c.getContext('2d');
-    var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     gr.addColorStop(0, 'rgba(255,255,255,1)');
     gr.addColorStop(0.4, 'rgba(255,255,255,0.8)');
     gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr;
-    g.fillRect(0, 0, 64, 64);
+    g.fillRect(0, 0, 128, 128);
     return c;
   })();
 
+  var CRY = {}, CRYdpr = 0;
+  function crystalSprite(r) {
+    if (CRYdpr !== dpr) { CRY = {}; CRYdpr = dpr; }
+    var key = Math.round(r * 2) / 2;
+    if (CRY[key]) return CRY[key];
+    var len = key * 2.6, S = Math.ceil(len * 2 + 4), c = document.createElement('canvas'), g;
+    c.width = c.height = Math.ceil(S * dpr);
+    g = c.getContext('2d');
+    g.scale(dpr, dpr);
+    g.translate(S / 2, S / 2);
+    g.strokeStyle = '#fff';
+    g.lineWidth = Math.max(1.1, key * 0.2);
+    g.lineCap = 'round';
+    for (var i = 0; i < 6; i++) {
+      g.beginPath();
+      g.moveTo(0, 0); g.lineTo(0, -len);
+      g.moveTo(0, -len * 0.55); g.lineTo(len * 0.3, -len * 0.85);
+      g.moveTo(0, -len * 0.55); g.lineTo(-len * 0.3, -len * 0.85);
+      g.stroke();
+      g.rotate(Math.PI / 3);
+    }
+    return (CRY[key] = { c: c, S: S });
+  }
   function crystal(px, py, f, k) {
-    var len = f.r * 2.6;
-    ctx.save();
+    var sp = crystalSprite(f.r);
+    ctx.globalAlpha = f.a * k;
     ctx.translate(px, py);
     ctx.rotate(f.rot);
-    ctx.strokeStyle = 'rgba(255,255,255,' + (f.a * k).toFixed(3) + ')';
-    ctx.lineWidth = Math.max(1.1, f.r * 0.2);
-    ctx.lineCap = 'round';
-    for (var i = 0; i < 6; i++) {
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -len);
-      ctx.moveTo(0, -len * 0.55);
-      ctx.lineTo(len * 0.3, -len * 0.85);
-      ctx.moveTo(0, -len * 0.55);
-      ctx.lineTo(-len * 0.3, -len * 0.85);
-      ctx.stroke();
-      ctx.rotate(Math.PI / 3);
-    }
-    ctx.restore();
+    ctx.drawImage(sp.c, -sp.S / 2, -sp.S / 2, sp.S, sp.S);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   /* Snow falls down the screen and drifts sideways on a slowly changing wind. */
@@ -1393,7 +1422,7 @@ html.modal-open .season-panel { display: none; }
       ctx.globalAlpha = f.a * k * (f.crystal ? 0.35 : 1);
       var d = f.r * (f.crystal ? 2.4 : 1.7);
       ctx.drawImage(soft, px - d, py - d, d * 2, d * 2);
-      if (f.crystal) { ctx.globalAlpha = 1; crystal(px, py, f, k); }
+      if (f.crystal) crystal(px, py, f, k);
     }
     ctx.globalAlpha = 1;
   }
@@ -1424,6 +1453,32 @@ html.modal-open .season-panel { display: none; }
     ctx.quadraticCurveTo(0, r * 1.15, -r * 0.5, r * 0.7);
     ctx.bezierCurveTo(-r * 1.05, -r * 0.2, -r * 0.5, -r * 1.1, 0, -r * 0.55);
     ctx.closePath();
+  }
+  /* Each leaf / petal type is painted once (per colour) into a small picture; every particle is that picture scaled, tilted and tumbled. */
+  var PSP = {}, PSPdpr = 0;
+  function partSprite(f) {
+    if (PSPdpr !== dpr) { PSP = {}; PSPdpr = dpr; }
+    var key = f.kind + (f.maple ? 'm' : '') + f.col;
+    if (PSP[key]) return PSP[key];
+    var R0 = 14, S = R0 * 2.6, k = Math.max(2, dpr) * S, c = document.createElement('canvas'), g = c.getContext('2d'), main = ctx;
+    c.width = c.height = Math.ceil(k);
+    g.scale(c.width / S, c.height / S);
+    g.translate(S / 2, S / 2);
+    ctx = g;
+    ctx.fillStyle = 'rgb(' + f.col + ')';
+    if (f.kind === 'leaf' && f.maple) {
+      maplePath(R0); ctx.fill();
+      ctx.globalAlpha = 0.4; ctx.strokeStyle = 'rgba(90,30,10,0.85)'; ctx.lineWidth = 0.8 * 1.6;
+      ctx.beginPath(); ctx.moveTo(0, -R0 * 0.8); ctx.lineTo(0, R0); ctx.moveTo(0, R0 * 0.2); ctx.lineTo(R0 * 0.6, -R0 * 0.25); ctx.moveTo(0, R0 * 0.2); ctx.lineTo(-R0 * 0.6, -R0 * 0.25); ctx.stroke();
+    } else if (f.kind === 'leaf') {
+      leafPath(R0); ctx.fill();
+      ctx.globalAlpha = 0.45; ctx.strokeStyle = 'rgba(90,40,10,0.8)'; ctx.lineWidth = 0.8 * 1.6;
+      ctx.beginPath(); ctx.moveTo(0, -R0); ctx.lineTo(0, R0 * 0.95); ctx.stroke();
+    } else {
+      blossomPath(R0); ctx.fill();
+    }
+    ctx = main;
+    return (PSP[key] = { c: c, S: S, R0: R0 });
   }
   /* Leaves, blossom petals or flower petals tumble down and drift on a slow wind. */
   function drawFall(dt, k) {
@@ -1476,28 +1531,13 @@ html.modal-open .season-panel { display: none; }
         continue;
       }
       var flip = Math.cos(t * f.fr * 1.6 + f.ph);
-      ctx.save();
-      ctx.translate(f.x * W, f.y * H);
-      ctx.rotate(f.rot + Math.sin(t * f.fr + f.ph) * 0.5);
-      ctx.scale(0.35 + 0.65 * Math.abs(flip), 1);
+      var sp = partSprite(f), dd = sp.S * f.r / sp.R0;
+      var ang = f.rot + Math.sin(t * f.fr + f.ph) * 0.5, sx = 0.35 + 0.65 * Math.abs(flip);
+      var ca = Math.cos(ang), sa = Math.sin(ang);
       ctx.globalAlpha = f.a * k;
-      ctx.fillStyle = 'rgb(' + f.col + ')';
-      if (f.kind === 'leaf' && f.maple) {
-        maplePath(f.r); ctx.fill();
-        ctx.globalAlpha = 0.4 * f.a * k;
-        ctx.strokeStyle = 'rgba(90,30,10,0.85)';
-        ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(0, -f.r * 0.8); ctx.lineTo(0, f.r); ctx.moveTo(0, f.r * 0.2); ctx.lineTo(f.r * 0.6, -f.r * 0.25); ctx.moveTo(0, f.r * 0.2); ctx.lineTo(-f.r * 0.6, -f.r * 0.25); ctx.stroke();
-      } else if (f.kind === 'leaf') {
-        leafPath(f.r); ctx.fill();
-        ctx.globalAlpha = 0.45 * f.a * k;
-        ctx.strokeStyle = 'rgba(90,40,10,0.8)';
-        ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(0, -f.r); ctx.lineTo(0, f.r * 0.95); ctx.stroke();
-      } else if (f.kind === 'blossom') {
-        blossomPath(f.r); ctx.fill();
-      }
-      ctx.restore();
+      ctx.setTransform(ca * sx * dpr, sa * sx * dpr, -sa * dpr, ca * dpr, f.x * W * dpr, f.y * H * dpr);
+      ctx.drawImage(sp.c, -dd / 2, -dd / 2, dd, dd);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     ctx.globalAlpha = 1;
   }
@@ -1522,26 +1562,51 @@ html.modal-open .season-panel { display: none; }
     }
   }
 
+  /* Bright stars: a few small pictures per colour and size, each at its real display size (so the + stays crisp), showing the cross
+     at six lengths from a dot to a full +. Faint stars never change, so they are painted into the cached background once. */
+  var STS = {}, STSdpr = 0, smallInBg = false, starGen = 0;
+  function starFrame(tint, r, lv) {
+    if (STSdpr !== dpr) { STS = {}; STSdpr = dpr; }
+    var key = tint + '|' + r + '|' + lv;
+    if (STS[key]) return STS[key];
+    var Lmax = 4 * r, S = Math.ceil(Lmax * 2 + 4), c = document.createElement('canvas'), g = c.getContext('2d'), L = Lmax * lv / 5;
+    c.width = c.height = Math.ceil(S * dpr);
+    g.scale(c.width / S, c.height / S);
+    g.translate(S / 2, S / 2);
+    g.fillStyle = g.strokeStyle = 'rgb(' + tint + ')';
+    if (L > r * 1.2) {
+      g.globalAlpha = 0.55; g.lineWidth = 1; g.lineCap = 'butt';
+      g.beginPath(); g.moveTo(-L, 0); g.lineTo(L, 0); g.moveTo(0, -L); g.lineTo(0, L); g.stroke();
+      g.globalAlpha = 1;
+    }
+    g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill();
+    return (STS[key] = { c: c, S: S });
+  }
+  function smallStarDot(s, k) {
+    var col = s.col || (s.col = 'rgb(' + s.tint + ')');
+    if (s.sa === undefined) s.sa = 0.5 + 0.4 * ((Math.sin(s.ph) + 1) / 2);
+    ctx.fillStyle = col; ctx.globalAlpha = s.sa * k;
+    var d = s.r * 2; ctx.fillRect(s.x * W - s.r, s.y * H - s.r, d, d);
+  }
+  function drawSmallStars() { for (var i = 0; i < stars.length; i++) if (stars[i].r <= 1.5) smallStarDot(stars[i], 1); }
   function drawStars(dt, k) {
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       s.x -= s.vx * dt / W;
       if (s.x < -0.01) { s.x += 1.02; s.y = Math.random(); }
-      var tw = 0.55 + 0.45 * Math.sin(t * s.sp + s.ph);
-      var a = (0.35 + 0.65 * tw) * k;
-      var px = s.x * W, py = s.y * H;
-      ctx.fillStyle = 'rgba(' + s.tint + ',' + a.toFixed(3) + ')';
-      if (s.r > 1.5) { ctx.beginPath(); ctx.arc(px, py, s.r, 0, 6.2832); ctx.fill(); } else { var d = s.r * 2; ctx.fillRect(px - s.r, py - s.r, d, d); }
-      if (s.r > 1.5) {
-        ctx.strokeStyle = 'rgba(' + s.tint + ',' + (a * 0.5).toFixed(3) + ')';
-        ctx.lineWidth = 1;
-        var L = s.r * 4 * tw;
-        ctx.beginPath();
-        ctx.moveTo(px - L, py); ctx.lineTo(px + L, py);
-        ctx.moveTo(px, py - L); ctx.lineTo(px, py + L);
-        ctx.stroke();
+      var tw = 0.6 + 0.4 * Math.sin(t * s.sp * 0.4 + s.ph);
+      if (s.r <= 1.5) {   /* faint stars: tiny live dots that drift and twinkle gently */
+        var col = s.col || (s.col = 'rgb(' + s.tint + ')'), d = s.r * 2;
+        ctx.fillStyle = col; ctx.globalAlpha = (0.5 + 0.5 * tw) * k;
+        ctx.fillRect(s.x * W - s.r, s.y * H - s.r, d, d);
+        continue;
       }
+      var cr = 0.5 + 0.5 * Math.sin(t * s.sp * 0.4 + s.ph * 1.7);   /* 0 = dot, 1 = full cross */
+      var sp = starFrame(s.tint, Math.round(s.r * 2.5) / 2.5, Math.round(cr * 5));
+      ctx.globalAlpha = (0.6 + 0.4 * tw) * k;
+      ctx.drawImage(sp.c, s.x * W - sp.S / 2, s.y * H - sp.S / 2, sp.S, sp.S);
     }
+    ctx.globalAlpha = 1;
     if (!shoot && t > nextShoot && k > 0.8) {
       shoot = { x: W * (0.25 + Math.random() * 0.6), y: H * Math.random() * 0.35, life: 0 };
     }
@@ -1577,22 +1642,27 @@ html.modal-open .season-panel { display: none; }
   if (window.ResizeObserver && hdrEl) new ResizeObserver(sizeHeader).observe(hdrEl);
   function draw(dt) {
     ctx.clearRect(0, 0, W, H);
-    if (mix < 1) {
-      if (seasonK < 1) dayBg(prevSeason);
-      ctx.globalAlpha = seasonK; dayBg(season); ctx.globalAlpha = 1;
+    if (seasonK >= 1 && (mix === 0 || mix === 1)) {
+      drawBgCached(mix === 1);
+    } else {
+      if (mix < 1) {
+        if (seasonK < 1) dayBg(prevSeason);
+        ctx.globalAlpha = seasonK; dayBg(season); ctx.globalAlpha = 1;
+      }
+      if (mix > 0) { ctx.globalAlpha = mix; nightBg(); ctx.globalAlpha = 1; }
     }
-    if (mix > 0) { ctx.globalAlpha = mix; nightBg(); ctx.globalAlpha = 1; }
     if (mix < 1) {
       if (season === 'winter') drawSnow(dt, (1 - mix) * seasonK);
       else if (season === 'summer') drawFall(dt, (1 - mix) * seasonK);
       else drawFall(dt, (1 - mix) * seasonK);
     }
-    if (mix > 0) drawStars(dt, mix);
+    if (mix > 0) { smallInBg = seasonK >= 1 && mix === 1; drawStars(dt, mix); }
     paintHeader();
   }
 
   function frame(ts) {
-    var gap = document.hasFocus() ? 0 : 33;   /* full refresh rate (60+ fps); ~30 fps while another window has focus */
+    var idle = Date.now() - lastAct > 180000;   /* nobody has touched the page for 3 minutes */
+    var gap = idle ? 66 : (document.hasFocus() ? 0 : 33);   /* full refresh rate (60+ fps); ~30 fps while another window has focus */
     if (ts - lastDraw < gap) { raf = requestAnimationFrame(frame); return; }
     lastDraw = ts;
     modalOpen = root.classList.contains('modal-open') || (typeof zdlg !== 'undefined' && zdlg && zdlg.open);
@@ -1609,6 +1679,8 @@ html.modal-open .season-panel { display: none; }
     raf = requestAnimationFrame(frame);
   }
 
+  var lastAct = Date.now();
+  ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, function () { lastAct = Date.now(); }, { passive: true, capture: true }); });
   var pauseBtn = document.getElementById('pauseBtn');
   if (pauseBtn) pauseBtn.addEventListener('click', function () {
     paused = !paused; needDraw = true;
