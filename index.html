@@ -2393,29 +2393,22 @@ html.modal-open .season-panel { display: none; }
   document.getElementById('cv-close').addEventListener('click', closeCv);
   cvDlg.addEventListener('click', function (e) { if (e.target === cvDlg) closeCv(); });
 
-  /* ---------- CV download (original PDF, byte for byte) ---------- */
+    /* ---------- CV download (original PDF, byte for byte) ---------- */
   var dlBtn = document.getElementById('cv-dl');
   var dlMsg = document.getElementById('cv-dl-msg');
-  var dlApi = null;
   function saveCv(msgEl) {
     var bin = atob(document.getElementById('cv-pdf').textContent.trim());
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    msgEl.textContent = '';
-    dlApi.save({ filename: 'CV_Anastasiia_Minenko.pdf', data: new Blob([bytes], { type: 'application/pdf' }) }).then(function () {
-      msgEl.textContent = 'Saved.';
-    }, function (err) {
-      msgEl.textContent = err && err.code === 'declined' ? 'Download cancelled.' : 'Download is not available here.';
-    });
+    var url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    var a = document.createElement('a');
+    a.href = url; a.download = 'CV_Anastasiia_Minenko.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
-  if (window.claude && window.claude.use) {
-    window.claude.use('downloads').then(function (dl) {
-      if (!dl) return;
-      dlApi = dl;
-      dlBtn.hidden = false;
-      dlBtn.addEventListener('click', function () { saveCv(dlMsg); });
-    }, function () {});
-  }
+  dlBtn.hidden = false;
+  dlBtn.addEventListener('click', function () { saveCv(dlMsg); });
+
 
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById('copy');
